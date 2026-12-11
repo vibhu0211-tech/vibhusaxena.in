@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The City Ledger</title>
+<meta name="claude:search" content="A personal research website and knowledge resource tracking how Indian cities fund and spend on climate action. It has a five-city climate finance tracker with charts of climate spending and budget share, a research explainer, a reading list of sector updates and an author profile. It looks like a ruled municipal account book in stone, black and brick red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a researcher's public ledger, newspaper-graphics calm
+   IDEA a municipal account book: ruled columns, totals, red ink for what doesn't add up
+   PICTURE five-city climate-share chart on the home page; per-city ledger rows on the tracker
+   COLOUR stone ground, black ink, brick red accent, white panels; night #171513
+   TYPE Schibsted Grotesk 700 display + Schibsted Grotesk text
+   LAYOUT title across the top, chart full width beneath, findings as ruled ledger rows; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#c9c4bc,#3a3531);--mute:light-dark(#5d5750,#a59e95);--red:light-dark(#c8371e,#ff6a4d);--grey:light-dark(#9a948c,#6f6860)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.brand{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}
+.brand span{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:8px 10px;text-decoration:none;border-radius:4px;font-size:15px}
+nav a[aria-current]{background:var(--red);color:#fff}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.dek{font-size:18px;color:var(--mute);max-width:60ch}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.5vw,28px)}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "Schibsted Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:2px solid var(--ink)}
+.ledger>div{padding:18px 18px 18px 0;border-bottom:1px solid var(--rule)}
+.ledger b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;color:var(--red);margin-bottom:6px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.tabs button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.bars .t{height:22px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--red)}
+.bars .t i.g{background:var(--ink)}
+.bars span{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.big{font-size:clamp(44px,7vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.kv{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);border-top:2px solid var(--ink)}
+.kv dt,.kv dd{margin:0;padding:9px 0;border-bottom:1px solid var(--rule)}
+.kv dt{color:var(--mute);padding-right:16px}
+.flag{color:var(--red);font-weight:500}
+.time{display:grid;grid-template-columns:8.5em minmax(0,1fr);border-top:2px solid var(--ink)}
+.time>*{padding:12px 0;border-bottom:1px solid var(--rule)}
+.time span{color:var(--mute);font-variant-numeric:tabular-nums}
+ul.plain{padding-left:18px;margin:0}
+ul.plain li{margin-bottom:8px}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+[data-view]{display:none}
+[data-view].on{display:block}
+@media(prefers-reduced-motion:no-preference){.bars .t i{transition:width .5s ease}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.time{grid-template-columns:minmax(0,1fr)}.time span{padding-bottom:0;border:0}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{padding-bottom:0;border:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">The City <span>Ledger</span></a>
+  <nav aria-label="Main">
+    <a href="#">Home</a><a href="#tracker">City Tracker</a><a href="#research">Research</a><a href="#updates">Updates</a><a href="#about">About</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+  <div class="band"><div class="wrap">
+    <h1>Where India's urban climate money actually goes</h1>
+    <p class="dek">An independent, line-by-line reading of municipal budgets: how much cities spend on climate, where the money comes from, and whether the published figures hold up.</p>
+    <div class="panel" style="margin-top:24px">
+      <h2 style="font-size:22px">Climate spending jumps with events and loans, not with plans</h2>
+      <p class="small">Climate-related expenditure as a share of each city's total budget, FY2021-22 to FY2025-26</p>
+      <div class="fig" id="homeFig"><svg id="homeSvg" role="img" aria-label="Line chart of climate share of budget for Mumbai, Kolkata, Chennai, Jaipur and Aizawl"></svg></div>
+      <p class="small" style="margin:8px 0 0">Source: author's calculations from city budget documents. Aizawl's FY2025-26 accounts are not yet published.</p>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h2>What the ledgers show</h2>
+    <div class="ledger">
+      <div><b>0</b>cities below investment grade have issued a municipal bond. Credit rating works as a gate, not a scale.</div>
+      <div><b>10 of 10</b>cities in WRI's "high" physical-risk band have no bond access, whatever their rating.</div>
+      <div><b>53%</b>of Mumbai's own FY2025-26 climate budget is matched by an independent estimate. Its own figure counts toilet construction as climate action.</div>
+      <div><b>4 years</b>an AMRUT account in Aizawl held about ₹4 crore, almost untouched. Receiving finance and spending it are separate problems.</div>
+    </div>
+    <p style="margin-top:20px"><a href="#tracker">Open the City Tracker</a> · <a href="#research">Read the research</a></p>
+  </div></div>
+</section>
+
+<!-- TRACKER -->
+<section data-view="tracker">
+  <div class="band"><div class="wrap">
+    <h1>City Tracker</h1>
+    <p class="dek">Five cities, five fiscal years, one method. Budget estimates, revised estimates and actuals were reviewed line by line against each city's own account structure.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a city"></div>
+    <div class="cols" id="city"></div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h2>All five cities side by side</h2>
+    <div class="scroll"><table class="stack" id="cmp"></table></div>
+    <p class="small" style="margin-top:10px">Ratings: 2021 figures from MoHUA's reply to a Lok Sabha question (December 2021); latest agency records from CRISIL (2023) and Acuité (2025). Physical risk: WRI category. ₹ cr = rupees crore.</p>
+  </div></div>
+</section>
+
+<!-- RESEARCH -->
+<section data-view="research">
+  <div class="band"><div class="wrap">
+    <h1>Institutional readiness and climate finance access in Indian cities</h1>
+    <p class="dek">MSc dissertation, University of Edinburgh Business School, 2026. A study of all 34 state and Union Territory capitals, with five-year budget reconstructions for Mumbai, Kolkata, Chennai, Jaipur and Aizawl.</p>
+    <div class="cols" style="margin-top:24px">
+      <div>
+        <h2>The question</h2>
+        <p>India's cities are among the most exposed to climate risk anywhere, yet little of the finance available for climate action reaches them. Which conditions actually decide whether a city can raise climate finance? And are the cities most at risk also the least able to attract it?</p>
+        <h2 style="margin-top:24px">What I found</h2>
+        <ul class="plain">
+          <li><b>The official readiness score barely sorts cities.</b> CSCAF scores cluster in a narrow 1 to 4 band; only Chandigarh reaches 4.</li>
+          <li><b>Credit rating is a gate.</b> No sub-investment-grade city has issued a bond. Above the line, rating stops explaining the difference.</li>
+          <li><b>Physical risk is a second gate; poverty is not.</b> High-risk cities are shut out of bond markets. Slum share shows no consistent link.</li>
+          <li><b>Reported figures need checking.</b> Kolkata's 2021 AAA rating had been withdrawn by 2023. Mumbai's climate budget counts routine sanitation.</li>
+          <li><b>Access is not absorption.</b> Aizawl received grants it could not spend.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Recommendations</h2>
+        <dl class="kv">
+          <dt>MoHUA</dt><dd>Require independent, current rating verification. Standardise scope in city climate budgets. Track grant disbursement against drawdown under AMRUT.</dd>
+          <dt>MDBs and DFIs</dt><dd>Use the diagnostic matrix before investing, to find cities that fail the rating gate, lack instrument diversity and cannot absorb funds.</dd>
+          <dt>Project preparation</dt><dd>Prioritise peripheral, data-poor cities over already-served metros.</dd>
+          <dt>State governments</dt><dd>Replicate pooled bond mechanisms like Tamil Nadu's, so cities below the gate can reach capital markets together.</dd>
+        </dl>
+      </div>
+    </div>
+    <h2 style="margin-top:40px">Method in brief</h2>
+    <p>Two tiers. Tier 1 maps readiness, credit standing, physical and social vulnerability against observed finance access across all 34 capitals, with a logistic regression of bond issuance on credit rating. Tier 2 reconstructs five years of municipal budgets (FY2021-22 to FY2025-26) for five cities, tags climate-related line items with categories held fixed within each city, and checks the result against the cities' own climate budgets where they exist.</p>
+    <p class="small">Full dissertation available on request.</p>
+  </div></div>
+</section>
+
+<!-- UPDATES -->
+<section data-view="updates">
+  <div class="band"><div class="wrap">
+    <h1>Updates</h1>
+    <p class="dek">Sector Pulse, a monthly digest on urban climate finance in India, starts in January 2027. Until then, the reports I'm reading.</p>
+    <div class="time" style="margin-top:24px">
+      <span>Oct 2026</span><div><h3><a href="https://www.climatepolicyinitiative.org/wp-content/uploads/2026/10/Landscape-of-Green-Finance-in-India-2026.pdf">Landscape of Green Finance in India 2026</a></h3><p class="mute">Climate Policy Initiative. National green finance flows for FY2022-23 and FY2023-24. Cities appear only in one-off studies, which is the gap The City Ledger works on.</p></div>
+      <span>2026</span><div><h3><a href="https://r3app.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Environment/Docs/English_CB%20FY%202026-27.pdf">Mumbai climate budget, FY2026-27</a></h3><p class="mute">Brihanmumbai Municipal Corporation. The third edition of India's first municipal climate budget.</p></div>
+      <span>2025</span><div><h3><a href="https://southasia.iclei.org/?p=21450">Ahmedabad's climate chapter in its municipal budget</a></h3><p class="mute">ICLEI South Asia. A second city model to compare with Mumbai's.</p></div>
+      <span>Ongoing</span><div><h3><a href="https://www.policyedge.in/p/india-needs-local-climate-budgets-what-the-16th-finance-commission-can-enable">India needs local climate budgets</a></h3><p class="mute">The Policy Edge. What the 16th Finance Commission could enable for city climate budgeting.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section data-view="about">
+  <div class="band"><div class="wrap">
+    <h1>Vibhu Saxena</h1>
+    <p class="dek">I work on the distance between what policy intends and what institutions on the ground can deliver.</p>
+    <div class="cols" style="margin-top:24px">
+      <div>
+        <p>I have worked at both ends of that distance: running village-level programmes in rural Uttar Pradesh, and contributing to national policy with ministries and development partners. Both taught me the same lesson. Plans stall when ownership is split across agencies, when evidence about outcomes is thin, or when finance cannot reach the level where decisions are made.</p>
+        <p>I trained as an urban planner at the School of Planning and Architecture, New Delhi, and in climate finance at the University of Edinburgh. I co-led India's first national district cooling roadmap with GIZ and the Bureau of Energy Efficiency, and drafted recommendations for integrating sustainable cooling into the URDPFI planning guidelines.</p>
+        <p>The City Ledger is where I follow the money behind India's urban climate action, city by city.</p>
+        <p class="small">Views on this site are my own.</p>
+      </div>
+      <div>
+        <div class="time">
+          <span>2026 –</span><div>Associate, Business Consulting &amp; Research, Intellecap. Carbon markets and climate finance.</div>
+          <span>2025 – 26</span><div>MSc Climate Change Finance and Investment, University of Edinburgh. UEBS Sustainability and Social Impact Scholarship.</div>
+          <span>2022 – 25</span><div>Research Associate, Alliance for an Energy Efficient Economy. District cooling, sustainable cooling policy.</div>
+          <span>2021 – 22</span><div>Project Associate, HCL Foundation, Hardoi. Integrated rural development reaching about 600,000 people.</div>
+          <span>2017 – 21</span><div>Bachelor of Planning, SPA New Delhi.</div>
+        </div>
+        <h3 style="margin-top:24px">Selected publications</h3>
+        <ul class="plain small">
+          <li>GIZ, BEE and Ministry of Power (2025). <i>District Cooling Roadmap for India.</i></li>
+          <li>AEEE (2026). <i>Technologies for Net-Zero Airports.</i></li>
+          <li>Saxena, Singh and Sharma (2024). District cooling and India's city gas distribution infrastructure. <i>Hot/Cool</i>, 2024(2).</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b>The City Ledger</b><br><span style="opacity:.75">Tracking how India's cities fund climate action</span></div>
+  <div>vibhu0211@gmail.com<br><a href="https://www.linkedin.com/in/vibhu-0211">LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+const YRS=['FY22','FY23','FY24','FY25','FY26'];
+const C=[
+ {id:'mumbai',name:'Mumbai',spend:[3958,5284,6555,6480,8738],share:[10.1,11.5,14.6,10.8,11.7],avg:'11.7%',pattern:'Stable, narrow band',
+  r21:'AA+',rNow:'Not traceable',risk:'Not high',state:'Not identified',mix:[0,0,0],mixNote:'Entirely own budget and borrowing',
+  verify:'No',absorb:'Not applicable (self-funded)',disaster:'Untested',
+  note:'Spending rose steadily within a 10-15% share, in step with the capital programme. BMC\'s own climate budget is far larger than the independent estimate (₹10,224 cr vs ₹6,480 cr in FY2024-25; ₹16,321 cr vs ₹8,738 cr in FY2025-26), partly because it counts community toilets as climate action.'},
+ {id:'kolkata',name:'Kolkata',spend:[938,866,900,755,1904],share:[21.8,20.0,24.6,19.1,30.7],avg:'23.2%',pattern:'Stable, then FY26 spike',
+  r21:'AAA',rNow:'Withdrawn (CRISIL, Apr 2023)',risk:'High',state:'Present (KEIIP route)',mix:[2419.84,198.60,1715.15],mixNote:'Central schemes, with external (KEIIP) finance dominant in later years',
+  verify:'No, diverges sharply',absorb:'Not directly observed',disaster:'None: the FY26 rise is unrelated to Cyclone Remal',
+  note:'Flat for four years, then more than doubled in FY2025-26. One line explains it: KEIIP spending rose from ₹37.88 cr to ₹733.97 cr as the ADB-financed programme\'s final tranche neared completion. This is a loan drawdown, not a step change in climate effort.'},
+ {id:'chennai',name:'Chennai',spend:[812,3122,2595,1398,2087],share:[18.7,47.2,35.6,18.8,20.5],avg:'28.2%',pattern:'Volatile, event-driven',
+  r21:'BBB+',rNow:'AA+ bond / AA- bank facilities (Acuité, 2025)',risk:'Not high',state:'Present (TNUIFSL)',mix:[125.65,533.19,2644.07],mixNote:'External and multilateral (ADB, KfW, World Bank)',
+  verify:'Partially',absorb:'Bond still provisional (revised estimate only)',disaster:'Clear: spending followed the 2021 floods',
+  note:'Spending nearly quadrupled after the November 2021 floods, when the FY2022-23 budget pushed storm-water drains. The sample\'s one bond issuer, though the ₹405.59 cr bond line appears only in the FY2025-26 revised estimate.'},
+ {id:'jaipur',name:'Jaipur',spend:[124,160,166,338,337],share:[24.8,25.6,24.6,28.3,26.9],avg:'26.0%',pattern:'Stable, narrow band',
+  r21:'A-',rNow:'Not traceable',risk:'High',state:'Present',mix:[315.08,0,100],mixNote:'Central scheme grants; one HUDCO loan is the only other instrument',
+  verify:'No',absorb:'Not observed',disaster:'None visible',
+  note:'An unremarkable profile with steady, low-volatility access to conventional finance: a HUDCO loan and Finance Commission grants. No bond, and no agency rating could be traced.'},
+ {id:'aizawl',name:'Aizawl',spend:[9.9,10.1,10.4,9.9,null],share:[23.1,22.1,19.0,16.7,null],avg:'20.2%*',pattern:'Gentle decline',
+  r21:'BB',rNow:'Not traceable',risk:'High',state:'Not identified',mix:[70.61,0,0],mixNote:'Entirely central schemes (AMRUT); no external financing',
+  verify:'No',absorb:'Yes, the sharpest case in the sample',disaster:'None fiscally; relief was ad hoc and external',
+  note:'Climate spending stayed near ₹10 cr a year while the budget grew. Grants reached a large share of the budget in some years, yet a dedicated AMRUT account held about ₹4 cr almost unchanged for four years. *Four-year average; FY2025-26 accounts not yet published.'}
+];
+const fmt=v=>v==null?'n/a':'₹'+v.toLocaleString('en-IN',{maximumFractionDigits:1})+' cr';
+
+/* home chart */
+const s=document.getElementById('homeSvg');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const narrow=W<520,m={l:40,r:narrow?72:88,t:20,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b,max=50;
+  const x=i=>m.l+iw*i/4,y=v=>m.t+ih*(1-v/max);
+  let g='';
+  for(let v=0;v<=max;v+=10){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end">${v}%</text>`}
+  YRS.forEach((t,i)=>{g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${narrow?t.slice(2):t}</text>`});
+  const labs=[];
+  C.forEach(c=>{
+    const hot=c.id==='chennai',col=hot?'var(--red)':'var(--grey)';
+    const pts=c.share.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    g+=`<polyline fill="none" stroke="${col}" stroke-width="${hot?3.5:2}" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${hot?4:3}" fill="${col}"/>`});
+    const last=pts[pts.length-1];labs.push({n:c.name,y:last[1],x:last[0],hot});
+  });
+  labs.sort((a,b)=>a.y-b.y);
+  for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+  labs.forEach(l=>{const lx=W-m.r+10;if(l.x<W-m.r-1)g+=`<line x1="${l.x+5}" x2="${lx-4}" y1="${l.y}" y2="${l.y}" stroke="var(--grey)" stroke-dasharray="2 3"/>`;g+=`<text x="${lx}" y="${l.y+5}" style="font-weight:${l.hot?700:400}">${l.n}</text>`});
+  g+=`<text x="${x(1)+12}" y="${y(47.2)+5}" style="font-weight:700;fill:var(--red)">47.2%${narrow?'':', after the Nov 2021 floods'}</text>`;
+  g+=`<text x="${x(4)-8}" y="${y(30.7)-12}" text-anchor="end">${narrow?'Loan':'Kolkata: loan drawdown'}</text>`;
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* tracker */
+let cur='chennai';
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=C.map(c=>`<button type="button" id="tab-${c.id}" data-c="${c.id}">${c.name}</button>`).join('');
+const city=document.getElementById('city');
+const showCity=()=>{
+  const c=C.find(d=>d.id===cur);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+  const smax=Math.max(...c.spend.filter(v=>v!=null));
+  const mt=c.mix.reduce((a,b)=>a+b,0);
+  const mixRow=(l,v)=>`<span>${l}</span><div class="t"><i class="g" style="width:${mt?v/mt*100:0}%"></i></div><span>${fmt(v)}</span>`;
+  city.innerHTML=`<div class="panel">
+    <p class="small" style="margin:0">Climate share of budget, five-year average</p>
+    <div class="big">${c.avg}</div><p class="mute">${c.pattern}</p>
+    <h3 style="margin-top:18px">Climate-related expenditure</h3>
+    <div class="bars">${c.spend.map((v,i)=>`<span>${YRS[i]}</span><div class="t"><i style="width:${v==null?0:v/smax*100}%"></i></div><span>${fmt(v)}${c.share[i]!=null?' · '+c.share[i]+'%':''}</span>`).join('')}</div>
+    <h3 style="margin-top:22px">Where it came from, five-year total</h3>
+    <div class="bars">${mixRow('Central schemes',c.mix[0])}${mixRow('State only',c.mix[1])}${mixRow('External',c.mix[2])}</div>
+    <p class="small" style="margin-top:8px">${c.mixNote}</p></div>
+  <div><h2>${c.name}</h2><p>${c.note}</p>
+    <dl class="kv">
+      <dt>2021 rating</dt><dd>${c.r21}</dd>
+      <dt>Latest agency rating</dt><dd class="${/Withdrawn|Not traceable/.test(c.rNow)?'flag':''}">${c.rNow}</dd>
+      <dt>Physical risk</dt><dd class="${c.risk==='High'?'flag':''}">${c.risk}</dd>
+      <dt>State institutional support</dt><dd>${c.state}</dd>
+      <dt>Self-report verifiable?</dt><dd>${c.verify}</dd>
+      <dt>Access-absorption gap</dt><dd>${c.absorb}</dd>
+      <dt>Disaster response</dt><dd>${c.disaster}</dd>
+    </dl></div>`;
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;showCity()}});
+showCity();
+
+document.getElementById('cmp').innerHTML=`<thead><tr><th>City</th><th class="n">FY26 spend</th><th class="n">5-yr avg share</th><th>2021 rating</th><th>Latest agency</th><th>Physical risk</th><th>Main source</th></tr></thead><tbody>`+
+ C.map(c=>`<tr><td data-l="City"><b>${c.name}</b></td><td class="n" data-l="FY26 spend">${fmt(c.spend[4])}</td><td class="n" data-l="5-yr avg share">${c.avg}</td><td data-l="2021 rating">${c.r21}</td><td data-l="Latest agency">${c.rNow}</td><td data-l="Physical risk">${c.risk}</td><td data-l="Main source">${c.mixNote}</td></tr>`).join('')+'</tbody>';
+
+/* routing */
+const views=['home','tracker','research','updates','about'];
+const route=()=>{
+  const h=location.hash.slice(1),v=views.includes(h)?h:'home';
+  document.querySelectorAll('[data-view]').forEach(el=>el.classList.toggle('on',el.dataset.view===v));
+  document.querySelectorAll('nav a').forEach(a=>{const t=a.getAttribute('href').slice(1)||'home';if(t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);if(v==='home')draw();
+};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
