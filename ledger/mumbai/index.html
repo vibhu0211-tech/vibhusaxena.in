@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mumbai · The City Ledger</title>
+<meta name="description" content="Mumbai climate finance: BMC climate-related spending FY2021-22 to FY2025-26 by budget line, compared with BMC's own climate budget, with sources, proxies and assumptions.">
+<meta property="og:title" content="Mumbai · The City Ledger">
+<meta property="og:description" content="Mumbai climate finance: BMC climate-related spending FY2021-22 to FY2025-26 by budget line, compared with BMC's own climate budget, with sources, proxies and assumptions.">
+<meta property="og:image" content="https://vibhusaxena.in/logo.png">
+<meta property="og:url" content="https://vibhusaxena.in/ledger/mumbai/">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an independent audit read like a good statistical yearbook, warm but exact
+   IDEA a city file in a municipal record room: one city, its accounts, and the working shown beside every number
+   PICTURE stacked bars of Mumbai's climate spending by budget line, five years, with a crore/share toggle
+   COLOUR white, ink #22201d, sandstone red #9e3b2a for links and flags; data in sea blue, ochre, green, brick, indigo; rainbow only in line art
+   TYPE Tiro Devanagari Hindi headings + Mukta text
+   LAYOUT city header with facts beside a line drawing, finding and key figures, figures, then method in ruled tables; stacks under 600px */
+:root{color-scheme:light;--hf:'Tiro Devanagari Hindi',Georgia,serif;--bf:Mukta,system-ui,sans-serif;--bg:#fff;--ink:#22201d;--mute:#6a645c;--red:#9e3b2a;--rule:#e6e1d9;--soft:#faf8f4;--c1:#2f7f9a;--c2:#d4a12a;--c3:#5f9a5a;--c4:#c8413a;--c5:#5a5aa8;--warn:#fff4d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bf);overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--hf);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;font-weight:400}
+h1{font-size:clamp(40px,6vw,56px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2}
+h3{font-size:20px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:15px;color:var(--mute)}
+header{border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+.brand{font-family:var(--hf);font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-size:16px;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--red);color:var(--red);font-weight:600}
+.sub{border-top:1px solid var(--rule);overflow-x:auto}
+.sub .in{display:flex;gap:4px;max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.sub a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:8px 10px}
+.sub a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.crumb{font-size:15px;color:var(--mute);margin-bottom:8px}
+.crumb a{color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.art{display:block;width:100%;height:auto}
+.art *{fill:none;stroke:url(#rb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-top:2px solid var(--ink);margin-top:18px}
+.facts div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.facts span{display:block;font-size:14px;color:var(--mute)}
+.facts b{font-weight:500}
+.find{background:var(--soft);border-block:1px solid var(--rule)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:16px}
+.kpis div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.kpis b{display:block;font-family:var(--hf);font-size:clamp(30px,4vw,40px);line-height:1.1;white-space:nowrap}
+.kpis span{font-size:15px;color:var(--mute)}
+.figure{border:1px solid var(--rule);border-top:3px solid var(--ink);padding:clamp(16px,2.5vw,28px);margin-top:20px}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-start}
+.fhead h3{margin:0 0 2px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;flex:none}
+.seg button{font:inherit;font-size:15px;min-height:42px;padding:0 14px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 4px;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg.ch text{font:14px var(--bf);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.ffoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.ffoot p{margin:0;font-size:14px;color:var(--mute)}
+.btn{font:inherit;font-size:15px;min-height:42px;padding:0 14px;background:#fff;border:1px solid var(--rule);color:var(--ink);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:12px}
+.bars .t{height:26px;background:var(--soft);display:flex}
+.bars .t i{display:block;height:100%}
+.bars span{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars .yr{font-family:var(--hf);grid-column:1/-1;margin-top:8px;font-size:17px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.check{background:var(--warn);border-bottom:2px dotted var(--red);padding:0 3px}
+.method{background:var(--soft);border-top:1px solid var(--rule)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.steps li{background:#fff;border:1px solid var(--rule);padding:16px}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font-family:var(--hf);font-size:28px;line-height:1;color:var(--red);margin-bottom:6px}
+.qs{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.qs li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.qs b{display:block;font-family:var(--hf);font-weight:400;font-size:19px}
+.cta{border:2px solid var(--ink);padding:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:24px;background:#fff}
+.cta a{font-weight:600}
+footer{background:var(--ink);color:#f1ede6}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1ede6}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}.stack td.n{text-align:left}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="0" spreadMethod="repeat">
+    <stop offset="0" stop-color="#c8413a"/><stop offset=".17" stop-color="#e08a2c"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".5" stop-color="#5f9a5a"/><stop offset=".67" stop-color="#2f7f9a"/><stop offset=".83" stop-color="#5a5aa8"/><stop offset="1" stop-color="#c8413a"/>
+  </linearGradient>
+</defs></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">Vibhu Saxena</a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/ledger/" aria-current="page">The City Ledger</a><a href="/photography/">Photography</a><a href="/contact/">Contact</a></nav>
+  </div>
+  <div class="sub"><div class="in" aria-label="On this page">
+    <a href="#finding">Finding</a><a href="#spend">Climate spending</a><a href="#official">Two ways of counting</a><a href="#money">Where the money comes from</a><a href="#profile">Diagnostic profile</a><a href="#method">Method &amp; assumptions</a><a href="#questions">Open questions</a><a href="#sources">Sources</a>
+  </div></div>
+</header>
+
+<main>
+<section class="band" style="padding-bottom:20px"><div class="wrap">
+  <p class="crumb"><a href="/ledger/">The City Ledger</a> › <a href="/ledger/#cities">Cities</a> › Mumbai</p>
+  <div class="top">
+    <div>
+      <h1>Mumbai</h1>
+      <p style="font-size:19px">India's financial capital and its largest municipal government. The Brihanmumbai Municipal Corporation (BMC) runs a budget of ₹74,427 crore in FY2025-26, and in 2024 it became one of the first Indian cities to publish its own climate budget. It sits on reclaimed land between the sea and the monsoon, so floods and drainage shape much of what it spends.</p>
+    </div>
+    <svg class="art" viewBox="0 0 600 260" role="img" aria-label="Line drawing of Mumbai: a cable-stayed sea link over waves, the Gothic municipal headquarters with its dome, a chawl with balconies and a local train">
+      <path d="M20 200 Q60 190 100 200 T180 200 T260 200 M20 214 Q60 204 100 214 T180 214 T260 214"/>
+      <path d="M20 178 L260 178 M90 178 L90 70 M190 178 L190 70 M90 70 L30 178 M90 70 L55 178 M90 70 L125 178 M90 70 L150 178 M190 70 L160 178 M190 70 L225 178 M190 70 L250 178 M86 70 L94 70 M186 70 L194 70"/>
+      <path d="M290 230 L290 120 L410 120 L410 230 M300 120 L300 104 L400 104 L400 120 M330 104 C330 70 370 70 370 104 M350 72 L350 50 M346 58 L354 58"/>
+      <path d="M312 230 L312 196 Q322 182 332 196 L332 230 M368 230 L368 196 Q378 182 388 196 L388 230 M310 160 Q316 150 322 160 L322 176 L310 176 Z M344 160 Q350 150 356 160 L356 176 L344 176 Z M378 160 Q384 150 390 160 L390 176 L378 176 Z"/>
+      <path d="M290 120 L280 120 L280 96 L290 104 M410 120 L420 120 L420 96 L410 104"/>
+      <path d="M440 230 L440 130 L540 130 L540 230 M440 160 L540 160 M440 190 L540 190 M452 130 L452 230 M476 130 L476 230 M500 130 L500 230 M524 130 L524 230 M444 174 q14 8 28 0 q14 8 28 0"/>
+      <path d="M446 130 L446 116 L466 116 L466 130"/><ellipse cx="456" cy="116" rx="10" ry="3"/>
+      <path d="M270 244 L590 244 M300 236 L420 236 L428 244 M310 236 L310 226 L410 226 L420 236 M320 230 h14 M344 230 h14 M368 230 h14 M392 230 h14"/>
+      <path d="M440 236 L560 236 L568 244 M450 236 L450 226 L550 226 L560 236"/>
+    </svg>
+  </div>
+  <div class="facts">
+    <div><span>State</span><b>Maharashtra</b></div>
+    <div><span>Population, 2026 estimate</span><b>1.87 crore</b></div>
+    <div><span>Climate zone</span><b>Warm and humid</b></div>
+    <div><span>Physical risk (WRI)</span><b>Medium: flood and drought</b></div>
+    <div><span>Slum share (Census 2011)</span><b>41.8%</b></div>
+    <div><span>Readiness score (CSCAF)</span><b>3 of 5</b></div>
+    <div><span>Credit rating</span><b>AA+ (2021, not verifiable)</b></div>
+    <div><span>Municipal bonds issued</span><b>None</b></div>
+  </div>
+</div></section>
+
+<section class="band find" id="finding"><div class="wrap">
+  <h2>Mumbai spends about 12% of its budget on climate-related works, all of it from its own money</h2>
+  <p>Climate-related spending more than doubled in five years, from ₹3,958 crore to ₹8,738 crore, but grew roughly in step with the overall budget. No central scheme, state scheme or multilateral funding could be traced against these works. BMC's own climate budget reports a larger figure. Much of the difference comes from scope: BMC's report covers more departments and a wider set of activities, including some sanitation works, than the five budget lines used here.</p>
+  <div class="kpis">
+    <div><b>₹8,738 cr</b><span>climate-related spending, FY2025-26 (budget estimate)</span></div>
+    <div><b>11.7%</b><span>of total budget, five-year average (range 10.1% to 14.6%)</span></div>
+    <div><b>2.2×</b><span>growth since FY2021-22; total budget grew 1.9×</span></div>
+    <div><b>53.5%</b><span>of BMC's own FY2025-26 climate figure is matched by this estimate</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="spend"><div class="wrap">
+  <h2>Climate-related spending, by budget line</h2>
+  <p>Five budget lines make up the estimate. The sewerage disposal project is the largest and fastest-growing; two new climate and disaster departments appear only in FY2025-26.</p>
+  <div class="figure">
+    <div class="fhead">
+      <div><h3 id="f1t">Climate-related expenditure, ₹ crore</h3><p class="small" style="margin:0">BMC budget estimates, FY2021-22 to FY2025-26</p></div>
+      <div class="seg" role="group" aria-label="Unit"><button type="button" id="m-cr" aria-pressed="true">₹ crore</button><button type="button" id="m-pc" aria-pressed="false">Share of budget</button></div>
+    </div>
+    <div class="legend" id="lg"></div>
+    <div class="fig"><svg class="ch" id="s1" role="img" aria-label="Stacked bar chart of Mumbai's climate-related expenditure by budget line for five years"></svg></div>
+    <div class="ffoot"><p>Figure 1 · Source: BMC budget estimates; author's tagging (see Method &amp; assumptions).</p><button type="button" class="btn" id="copy">Copy data</button></div>
+  </div>
+  <div class="scroll" style="margin-top:24px"><table class="stack" id="t1"></table></div>
+</div></section>
+
+<section class="band" id="official" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Two ways of counting</h2>
+    <p>BMC has published a climate budget since FY2024-25, prepared with WRI India and C40, a valuable step that few Indian cities have taken. Its headline figure is larger than this estimate, and the two are best read side by side rather than as rivals.</p>
+    <p>According to BMC's Climate Budget report, about 88% of its climate-aligned capital sits in one sector, Urban Flooding and Water Resource Management. That sector also includes community toilets: 559 already planned and a further 4,500 proposed <span class="small">(BMC Climate Budget report 2025-26)</span>. Toilets clearly bring health and resilience benefits. This estimate follows a narrower, function-based reading of the CPEIR approach, which treats them as sanitation, so they are not counted here. Others, including BMC, may reasonably read them differently.</p>
+    <p>BMC also tags activity by activity across 20 to 27 departments, while this estimate counts five whole budget lines. The two figures answer slightly different questions, so neither should be read as the single correct number. The gap points to the value of a common definition for city climate budgets in India.</p>
+  </div>
+  <div class="figure" style="margin-top:0">
+    <h3>Independent estimate against BMC's own climate budget</h3>
+    <p class="small" style="margin:0">₹ crore, capital and revenue as each source defines it</p>
+    <div class="bars" id="cmp"></div>
+    <div class="legend"><span><i style="background:var(--c1)"></i>Independent estimate</span><span><i style="background:var(--red)"></i>BMC headline climate-aligned capital</span><span><i style="background:#e7b0a6"></i>Items BMC reports beyond its headline</span></div>
+    <p class="small" style="margin-top:12px">Beyond its headline climate-aligned capital, BMC's report lists two further amounts. <b>Integrated MCAP components</b>: Mumbai Climate Action Plan works that sit inside other departments' budgets and are reported alongside the headline. <b>BEST climate capex</b>: climate-related capital spending (such as electric buses) by the BEST Undertaking, BMC's bus and electricity utility with its own budget, included in the report from FY2025-26. The estimate is compared with the headline figure only.</p>
+    <div class="ffoot"><p>Figure 2 · Source: BMC Climate Budget reports 2024-25 and 2025-26; author's estimate.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="money" style="padding-top:0"><div class="wrap">
+  <h2>Where the money comes from</h2>
+  <p>No climate-tagged grant or loan from central schemes, state schemes or multilateral lenders could be identified in BMC's documents. Climate works appear to be paid for from BMC's own revenues, internal borrowing and revenue surpluses moved to capital. Internal loans nearly tripled over the period.</p>
+  <div class="scroll"><table class="stack" id="t2"></table></div>
+  <p class="small" style="margin-top:8px">₹ crore. "Internal loans" are amounts BMC borrows from its own reserve funds. NA: not available in the documents used.</p>
+</div></section>
+
+<section class="band" id="profile" style="padding-top:0"><div class="wrap">
+  <h2>Diagnostic profile</h2>
+  <p>The seven dimensions that separated cities in the dissertation, applied to Mumbai.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Dimension</th><th>Mumbai</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Dimension">Rating gate cleared?</td><td data-l="Mumbai"><b>Yes, but unverifiable</b></td><td data-l="What it means">AA+ comes from a 2021 government reply in Parliament; no agency-published rating could be traced.</td></tr>
+      <tr><td data-l="Dimension">Physical risk</td><td data-l="Mumbai"><b>Not "high"</b> (medium)</td><td data-l="What it means">Not excluded by the physical-risk gate that shuts out every high-risk capital.</td></tr>
+      <tr><td data-l="Dimension">State institutional support</td><td data-l="Mumbai"><b>Not identified</b></td><td data-l="What it means">No state financing intermediary like Tamil Nadu's TNUIFSL was found behind BMC's works.</td></tr>
+      <tr><td data-l="Dimension">Instrument diversity</td><td data-l="Mumbai"><b>None; self-funded</b></td><td data-l="What it means">Strong enough not to need outside finance, which also means no bond track record.</td></tr>
+      <tr><td data-l="Dimension">Self-report verifiable?</td><td data-l="Mumbai"><b>Not yet</b></td><td data-l="What it means">BMC's climate budget uses a broader, activity-level classification, so its figure could not be reproduced from the published budget documents alone.</td></tr>
+      <tr><td data-l="Dimension">Access and absorption gap</td><td data-l="Mumbai"><b>Not applicable</b></td><td data-l="What it means">No grant funds to absorb; the open question is budget against actual spending.</td></tr>
+      <tr><td data-l="Dimension">Disaster response in budget</td><td data-l="Mumbai"><b>Untested</b></td><td data-l="What it means">No single dated, costed disaster in the period met the sourcing standard. The July 2021 Chembur landslide is a candidate.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="band method" id="method"><div class="wrap">
+  <h2>Method &amp; assumptions</h2>
+  <p>The figures on this page come from BMC's own budget documents and its Climate Budget reports. What this ledger adds is a consistent way of reading them: which budget lines count as climate finance, and how they are added up. The steps, proxies and assumptions are set out below so the result can be traced back to its source.</p>
+  <ol class="steps" style="margin-top:16px">
+    <li><h3>Read the budget</h3><p class="small" style="margin:0">BMC's budget documents, FY2021-22 to FY2025-26, read line by line. Budget estimates are used for all five years, as revised estimates and actuals were not consistently available for Mumbai. Other cities in the ledger use actuals where published.</p></li>
+    <li><h3>Tag what is climate</h3><p class="small" style="margin:0">A line counts if its main function is adaptation or mitigation, whatever its label. This adapts the UNDP and World Bank Climate Public Expenditure and Institutional Review (CPEIR) approach, used here at city level.</p></li>
+    <li><h3>Hold the lines fixed</h3><p class="small" style="margin:0">The same lines are used in every year so the trend is comparable. The one exception is two departments created in FY2025-26.</p></li>
+    <li><h3>Trace the money</h3><p class="small" style="margin:0">Each tagged line is checked for central schemes, state schemes or external lenders. For Mumbai none was found.</p></li>
+    <li><h3>Check against the city</h3><p class="small" style="margin:0">Where a city publishes its own climate budget, the estimate is compared with it. Mumbai is one of two cities in the sample where this is possible.</p></li>
+  </ol>
+
+  <h3 style="margin-top:32px">Proxies used for Mumbai</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Budget line</th><th>Why it counts</th><th>Type</th><th>Counted</th><th>Years</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Budget line"><b>Storm water drains</b></td><td data-l="Why it counts">Drains carry monsoon rain away; the core of flood adaptation in Mumbai.</td><td data-l="Type"><span class="tag">Adaptation</span></td><td data-l="Counted">Whole line</td><td data-l="Years">All five</td></tr>
+      <tr><td data-l="Budget line"><b>Solid Waste Management and Transport project</b></td><td data-l="Why it counts">Landfill and waste processing cut methane emissions.</td><td data-l="Type"><span class="tag">Mitigation</span></td><td data-l="Counted">Whole line</td><td data-l="Years">All five</td></tr>
+      <tr><td data-l="Budget line"><b>Mumbai Sewerage Disposal Project</b> (sewage treatment plant component)</td><td data-l="Why it counts">Treating sewage cuts methane from untreated waste and protects creeks and the coast.</td><td data-l="Type"><span class="tag">Mitigation</span> <span class="tag">Adaptation</span></td><td data-l="Counted">Treatment plant component</td><td data-l="Years">All five</td></tr>
+      <tr><td data-l="Budget line"><b>Environment and Climate Change department</b> (revenue and project)</td><td data-l="Why it counts">A department whose mandate is climate action.</td><td data-l="Type"><span class="tag">Both</span></td><td data-l="Counted">Whole department</td><td data-l="Years">FY2025-26 only</td></tr>
+      <tr><td data-l="Budget line"><b>Disaster Management Cell</b> (revenue and capital)</td><td data-l="Why it counts">Preparedness and response to floods and other hazards.</td><td data-l="Type"><span class="tag">Adaptation</span></td><td data-l="Counted">Whole line</td><td data-l="Years">FY2025-26 only</td></tr>
+    </tbody></table></div>
+
+  <div class="two" style="margin-top:32px">
+    <div>
+      <h3>Deliberately left out</h3>
+      <ul>
+        <li><b>Coastal Road.</b> Its main function is transport, not resilience, and it is under coastal-zone litigation.</li>
+        <li><b>Community toilets and routine sanitation.</b> Important services with clear health benefits, but outside the function-based definition used here.</li>
+        <li><b>BEST transport undertaking.</b> A separate body with its own budget, outside BMC's accounts used here.</li>
+        <li><b>Metro and regional projects.</b> Run by MMRDA and others, not BMC.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Key assumptions</h3>
+      <ul>
+        <li><b>Budget, not spending.</b> Figures are budget estimates. If BMC spends less than it budgets, actual climate spending is lower than shown.</li>
+        <li><b>All or nothing.</b> A tagged line counts in full. CPEIR studies often weight lines by how climate-relevant they are; this estimate does not.</li>
+        <li><b>Denominator.</b> "Share of budget" divides by BMC's total budget for the year. Against capital spending only, the share is about 30% to 36%.</li>
+        <li><b>Series break.</b> The two new departments add ₹493 crore in FY2025-26. Without them, that year's share is 11.1% instead of 11.7%.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap">
+  <h2>Open questions</h2>
+  <p>Areas where the method can be refined in future versions, and where other approaches would give a different reading. Suggestions and better sources are welcome.</p>
+  <ul class="qs">
+    <li><b>Is the sewerage project counted too generously?</b>It is 49% to 64% of the estimate. Treatment plants cut methane and protect creeks, but parts of sewerage spending are closer to routine sanitation, the reason toilets are not counted here. Counting only part of this line would lower Mumbai's total.</li>
+    <li><b>How far do budget estimates overstate spending?</b>Actual capital spending in Indian cities often falls short of budget estimates. Using actuals, where published, would make Mumbai comparable with Kolkata, Jaipur and Chennai, which use actuals for most years.</li>
+    <li><b>Are climate-relevant lines missing?</b>Four kinds of spending are not counted yet and could add to Mumbai's total:<br><span style="display:block;margin-top:6px"><b>Gardens and tree planting.</b> Urban greening cools streets and absorbs rain; it sits under the Garden department and Tree Authority, not in the lines used here.</span><span style="display:block;margin-top:6px"><b>Water supply resilience.</b> New sources, desalination and leak reduction help the city cope with failed monsoons, but sit in the water supply budget.</span><span style="display:block;margin-top:6px"><b>Flood pumping stations.</b> Mumbai pumps out floodwater at high tide; if some of this is budgeted outside the storm water drains line, it is missed.</span><span style="display:block;margin-top:6px"><b>Support to BEST.</b> BMC gives grants and loans to BEST, part of which pays for electric buses. These transfers sit in BMC's budget even though BEST's own spending does not.</span></li>
+    <li><b>Should lines be weighted?</b>Counting a line as 50% or 25% climate-relevant, as many CPEIR studies do, would make the estimate more precise but more subjective.</li>
+    <li><b>Is there outside money I could not see?</b>Central or state funds may reach BMC through channels that do not appear as separate budget lines.</li>
+  </ul>
+  <div class="cta"><p style="margin:0">Spotted something I have missed, or have a better source? I would like to hear it.</p><a href="/contact/">Suggest a correction</a></div>
+</div></section>
+
+<section class="band" id="sources" style="padding-top:0"><div class="wrap">
+  <h2>Sources</h2>
+  <ul class="small">
+    <li>Brihanmumbai Municipal Corporation, budget estimates, FY2021-22 to FY2025-26.</li>
+    <li>Brihanmumbai Municipal Corporation, Climate Budget reports, FY2024-25 and FY2025-26 (with WRI India and C40).</li>
+    <li>Ministry of Housing and Urban Affairs, reply to a Lok Sabha unstarred question, 2 December 2021 (credit ratings of AMRUT cities).</li>
+    <li>NIUA, ClimateSmart Cities Assessment Framework and Cities Readiness Report (2023).</li>
+    <li>WRI Aqueduct physical risk categories; Census of India 2011 (slum population).</li>
+    <li>Saxena, V. (2026). <i>Institutional Readiness and Climate Finance Access in Indian Cities.</i> MSc dissertation, University of Edinburgh Business School.</li>
+  </ul>
+  <p class="small">Version 1 · data to FY2025-26 budget estimates · All views and calculations are my own and may differ from other methods.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:var(--hf);font-weight:400;font-size:18px">The City Ledger</b><br><span style="opacity:.75">Tracking how India's cities fund climate action</span></div>
+  <div><a href="mailto:climate.cities@gmail.com">climate.cities@gmail.com</a></div>
+</div></footer>
+
+<script>
+{
+const Y=['FY22','FY23','FY24','FY25','FY26'],YL=['FY2021-22','FY2022-23','FY2023-24','FY2024-25','FY2025-26'];
+const budget=[39038.83,45949.21,45037.02,59954.75,74427.41];
+const capex=[13114.01,14879.42,18288.77,null,26857.72];
+const S=[
+ {n:'Storm water drains',c:'var(--c1)',v:[1149.74,1539.79,2570.65,1930,2200]},
+ {n:'Solid waste project',c:'var(--c2)',v:[852.44,1670.99,417.61,459.98,499.95]},
+ {n:'Sewerage disposal project',c:'var(--c3)',v:[1955.85,2072.76,3566.78,4090,5545]},
+ {n:'Environment & Climate Change dept',c:'var(--c4)',v:[0,0,0,0,141.45]},
+ {n:'Disaster Management Cell',c:'var(--c5)',v:[0,0,0,0,351.24]}
+];
+const tot=Y.map((_,i)=>S.reduce((a,s)=>a+s.v[i],0));
+const cr=v=>v==null?'NA':v.toLocaleString('en-IN',{maximumFractionDigits:0});
+const pc=v=>(v*100).toFixed(1)+'%';
+document.getElementById('lg').innerHTML=S.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('');
+
+let mode='cr';
+const sv=document.getElementById('s1');
+const draw=()=>{
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const narrow=W<520,m={l:narrow?44:60,r:12,t:28,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const val=(s,i)=>mode==='cr'?s.v[i]:s.v[i]/budget[i]*100;
+  const max=mode==='cr'?10000:15,step=mode==='cr'?2000:5;
+  const y=v=>m.t+ih*(1-v/max),bw=Math.min(90,iw/5*.56),x=i=>m.l+iw*(i+.5)/5;
+  let g='';
+  for(let v=0;v<=max;v+=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e1d9"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end">${mode==='cr'?v.toLocaleString('en-IN'):v+'%'}</text>`;
+  Y.forEach((t,i)=>{
+    let acc=0;
+    S.forEach(s=>{const v=val(s,i);if(v>0){g+=`<rect x="${x(i)-bw/2}" y="${y(acc+v)}" width="${bw}" height="${Math.max(0,y(acc)-y(acc+v)-1)}" fill="${s.c}"><title>Mumbai · The City Ledger</title></rect>`;acc+=v}});
+    g+=`<text x="${x(i)}" y="${y(acc)-8}" text-anchor="middle" style="font-weight:600">${mode==='cr'?'₹'+cr(tot[i]):(tot[i]/budget[i]*100).toFixed(1)+'%'}</text>`;
+    g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${t}</text>`;
+  });
+  sv.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(sv);
+const setM=md=>{mode=md;document.getElementById('m-cr').setAttribute('aria-pressed',md==='cr');document.getElementById('m-pc').setAttribute('aria-pressed',md==='pc');
+  document.getElementById('f1t').textContent=md==='cr'?'Climate-related expenditure, ₹ crore':'Climate-related expenditure as a share of total budget';draw()};
+document.getElementById('m-cr').addEventListener('click',()=>setM('cr'));
+document.getElementById('m-pc').addEventListener('click',()=>setM('pc'));
+
+document.getElementById('t1').innerHTML='<thead><tr><th>₹ crore</th>'+YL.map(t=>`<th class="n">${t}</th>`).join('')+'</tr></thead><tbody>'+
+  S.map(s=>`<tr><td data-l="Line">${s.n}</td>${s.v.map((v,i)=>`<td class="n" data-l="${YL[i]}">${v?cr(v):'–'}</td>`).join('')}</tr>`).join('')+
+  `<tr class="tot"><td data-l="Line">Total climate-related</td>${tot.map((v,i)=>`<td class="n" data-l="${YL[i]}">${cr(v)}</td>`).join('')}</tr>`+
+  `<tr><td data-l="Line">Total budget</td>${budget.map((v,i)=>`<td class="n" data-l="${YL[i]}">${cr(v)}</td>`).join('')}</tr>`+
+  `<tr><td data-l="Line">Share of total budget</td>${tot.map((v,i)=>`<td class="n" data-l="${YL[i]}">${pc(v/budget[i])}</td>`).join('')}</tr>`+
+  `<tr><td data-l="Line">Share of capital spending</td>${tot.map((v,i)=>`<td class="n" data-l="${YL[i]}">${capex[i]?pc(v/capex[i]):'NA'}</td>`).join('')}</tr></tbody>`;
+
+const C=[{y:'FY2024-25',me:6479.98,h:10224.24,x:2163.8,xn:'+ ₹2,164 cr integrated MCAP components'},{y:'FY2025-26',me:8737.64,h:16321,x:3074.08+744.8,xn:'Headline covers 27 departments (₹16,014 cr for the 20 departments covered in FY2024-25). + ₹3,074 cr integrated MCAP components + ₹745 cr BEST climate capex'}];
+const cm=Math.max(...C.map(c=>c.h+c.x));
+document.getElementById('cmp').innerHTML=C.map(c=>`<span class="yr">${c.y}</span>
+  <span>Estimate</span><div class="t"><i style="width:${c.me/cm*100}%;background:var(--c1)"></i></div><span>₹${cr(c.me)} cr</span>
+  <span>BMC</span><div class="t"><i style="width:${c.h/cm*100}%;background:var(--red)"></i><i style="width:${c.x/cm*100}%;background:#e7b0a6"></i></div><span>₹${cr(c.h)} cr</span>
+  <span></span><span class="small" style="white-space:normal">${c.xn}; estimate = ${pc(c.me/c.h)} of headline</span><span></span>`).join('');
+
+const F=[['Total budget',budget],['Internal loans raised',[5876,4998,5970,11627.54,16699.78]],['Revenue surplus moved to capital',[1920.99,4862.68,4214.1,8463.87,12694.22]],['Property tax',[7000,14780.12,6000,4950,5200]],['Octroi compensation grant',[10583.1,null,12344.1,13331.63,14398.16]],['Loan repayment',[37.08,33.04,31.67,28.18,27.48]],['Climate-tagged scheme or external funds',[0,0,0,0,0]]];
+document.getElementById('t2').innerHTML='<thead><tr><th>₹ crore</th>'+YL.map(t=>`<th class="n">${t}</th>`).join('')+'</tr></thead><tbody>'+
+  F.map(r=>`<tr><td data-l="Line">${r[0]}</td>${r[1].map((v,i)=>`<td class="n" data-l="${YL[i]}">${cr(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+document.getElementById('copy').addEventListener('click',async e=>{
+  const rows=['Line\t'+YL.join('\t'),...S.map(s=>s.n+'\t'+s.v.join('\t')),'Total\t'+tot.join('\t'),'Total budget\t'+budget.join('\t')].join('\n');
+  try{await navigator.clipboard.writeText(rows);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy not available'}
+  setTimeout(()=>{e.target.textContent='Copy data'},2000)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The City Ledger · Vibhu Saxena</title>
+<meta name="description" content="The City Ledger reads Indian municipal budgets line by line to show how much cities spend on climate action and where that money comes from.">
+<meta property="og:title" content="The City Ledger · Vibhu Saxena">
+<meta property="og:description" content="The City Ledger reads Indian municipal budgets line by line to show how much cities spend on climate action and where that money comes from.">
+<meta property="og:image" content="https://vibhusaxena.in/logo.png">
+<meta property="og:url" content="https://vibhusaxena.in/ledger/">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an independent audit read like a good statistical yearbook, warm but exact
+   IDEA the front cover and contents page of a municipal ledger: what it is, how it is kept, which cities are inside
+   PICTURE a five-city line chart with a measure switch and city toggles
+   COLOUR white, ink, sandstone red for links; one data colour per city; rainbow only in line art
+   TYPE Tiro Devanagari Hindi headings + Mukta text
+   LAYOUT hero with drawing, four-step pictogram strip, city cards, comparison figure, method, uses, roadmap; stacks under 600px */
+:root{color-scheme:light;--hf:'Tiro Devanagari Hindi',Georgia,serif;--bf:Mukta,system-ui,sans-serif;--bg:#fff;--ink:#22201d;--mute:#6a645c;--red:#9e3b2a;--rule:#e6e1d9;--soft:#faf8f4;--c1:#2f7f9a;--c2:#d4a12a;--c3:#5f9a5a;--c4:#c8413a;--c5:#5a5aa8;--warn:#fff4d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bf);overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--hf);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;font-weight:400}
+h1{font-size:clamp(40px,6vw,56px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2}
+h3{font-size:20px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:15px;color:var(--mute)}
+header{border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+.brand{font-family:var(--hf);font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-size:16px;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--red);color:var(--red);font-weight:600}
+.sub{border-top:1px solid var(--rule);overflow-x:auto}
+.sub .in{display:flex;gap:4px;max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.sub a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:8px 10px}
+.sub a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.crumb{font-size:15px;color:var(--mute);margin-bottom:8px}
+.crumb a{color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.art{display:block;width:100%;height:auto}
+.art *{fill:none;stroke:url(#rb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-top:2px solid var(--ink);margin-top:18px}
+.facts div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.facts span{display:block;font-size:14px;color:var(--mute)}
+.facts b{font-weight:500}
+.find{background:var(--soft);border-block:1px solid var(--rule)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:16px}
+.kpis div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.kpis b{display:block;font-family:var(--hf);font-size:clamp(30px,4vw,40px);line-height:1.1;white-space:nowrap}
+.kpis span{font-size:15px;color:var(--mute)}
+.figure{border:1px solid var(--rule);border-top:3px solid var(--ink);padding:clamp(16px,2.5vw,28px);margin-top:20px}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-start}
+.fhead h3{margin:0 0 2px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;flex:none}
+.seg button{font:inherit;font-size:15px;min-height:42px;padding:0 14px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 4px;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg.ch text{font:14px var(--bf);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.ffoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.ffoot p{margin:0;font-size:14px;color:var(--mute)}
+.btn{font:inherit;font-size:15px;min-height:42px;padding:0 14px;background:#fff;border:1px solid var(--rule);color:var(--ink);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:12px}
+.bars .t{height:26px;background:var(--soft);display:flex}
+.bars .t i{display:block;height:100%}
+.bars span{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars .yr{font-family:var(--hf);grid-column:1/-1;margin-top:8px;font-size:17px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.check{background:var(--warn);border-bottom:2px dotted var(--red);padding:0 3px}
+.method{background:var(--soft);border-top:1px solid var(--rule)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.steps li{background:#fff;border:1px solid var(--rule);padding:16px}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font-family:var(--hf);font-size:28px;line-height:1;color:var(--red);margin-bottom:6px}
+.qs{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.qs li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.qs b{display:block;font-family:var(--hf);font-weight:400;font-size:19px}
+.cta{border:2px solid var(--ink);padding:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:24px;background:#fff}
+.cta a{font-weight:600}
+footer{background:var(--ink);color:#f1ede6}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1ede6}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}.stack td.n{text-align:left}}
+
+.picto{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.picto li{padding:18px 18px 18px 0;position:relative}
+.picto li+li{padding-left:18px;border-left:1px solid var(--rule)}
+.picto svg{width:88px;height:72px;display:block;margin-bottom:8px}
+.picto svg *{fill:none;stroke:url(#rb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.picto .k{font-size:14px;color:var(--red);font-weight:600;letter-spacing:.04em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:20px}
+.card{border:1px solid var(--rule);border-top:4px solid var(--cc);padding:18px;display:flex;flex-direction:column;gap:6px;background:#fff;color:var(--ink);text-decoration:none}
+a.card:hover{border-color:var(--cc)}
+.card h3{margin:0;font-size:26px}
+.card .st{font-size:14px;color:var(--mute)}
+.card .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid var(--rule);padding-top:10px;margin-top:auto}
+.card .row b{font-family:var(--hf);font-weight:400;font-size:28px;line-height:1}
+.card .row span{font-size:14px;color:var(--mute);display:block}
+.card svg.sp{width:110px;height:38px;flex:none}
+.card .go{font-size:15px;font-weight:600;color:var(--red)}
+.card .soon{font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips button{font:inherit;font-size:15px;min-height:40px;padding:0 12px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:20px}
+.chips button i{width:12px;height:12px;border-radius:50%;background:var(--cc)}
+.chips button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+.chips button[aria-pressed=false] i{background:#ddd}
+.mix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;margin-top:14px}
+.mix .t{height:30px;display:flex;background:var(--soft)}
+.mix .t i{display:block;height:100%}
+.mix .nm{font-family:var(--hf);font-size:18px}
+.mix .nt{grid-column:2;font-size:14px;color:var(--mute);margin-top:-6px}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:18px}
+.uses div{padding:16px 18px 16px 0;border-bottom:1px solid var(--rule)}
+.uses h3{margin-bottom:4px}
+.road{list-style:none;padding:0;margin:18px 0 0;border-left:3px solid transparent;border-image:repeating-linear-gradient(180deg,#c8413a 0,#e08a2c 50px,#d9b23a 100px,#5f9a5a 150px,#2f7f9a 200px,#5a5aa8 250px,#c8413a 300px) 1}
+.road li{position:relative;padding:0 0 22px 26px}
+.road li::before{content:"";position:absolute;left:-9px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.road li.done::before{background:var(--ink)}
+.road .when{font-size:14px;color:var(--mute);font-weight:600;letter-spacing:.03em}
+.road h3{margin:2px 0 4px}
+@media(max-width:860px){.picto{grid-template-columns:repeat(2,minmax(0,1fr))}.picto li:nth-child(3){padding-left:0;border-left:0}.picto li:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:520px){.picto{grid-template-columns:minmax(0,1fr)}.picto li,.picto li+li{padding-left:0;border-left:0}.picto li+li{border-top:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="0" spreadMethod="repeat">
+    <stop offset="0" stop-color="#c8413a"/><stop offset=".17" stop-color="#e08a2c"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".5" stop-color="#5f9a5a"/><stop offset=".67" stop-color="#2f7f9a"/><stop offset=".83" stop-color="#5a5aa8"/><stop offset="1" stop-color="#c8413a"/>
+  </linearGradient>
+</defs></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">Vibhu Saxena</a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/ledger/" aria-current="page">The City Ledger</a><a href="/photography/">Photography</a><a href="/contact/">Contact</a></nav>
+  </div>
+  <div class="sub"><div class="in" aria-label="On this page">
+    <a href="#how">How it works</a><a href="#cities">Cities</a><a href="#compare">Compare cities</a><a href="#method">Method &amp; assumptions</a><a href="#uses">Who it is for</a><a href="#build">How it is being built</a>
+  </div></div>
+</header>
+
+<main>
+<section class="band" style="padding-bottom:20px"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>The City Ledger</h1>
+      <p style="font-size:20px">How much do India's cities spend on climate action, and where does that money come from?</p>
+      <p>The City Ledger reads municipal budgets line by line and brings the climate-related spending in them into one place: what each city spends on floods, drainage, waste, greening and clean energy, and whether that money comes from its own revenue, the state, the Centre or international lenders. Every city is read the same way, so cities can be compared fairly.</p>
+    </div>
+    <svg class="art" viewBox="0 0 600 260" role="img" aria-label="Line drawing of an open ledger book; from its pages rise a temple spire, a domed tomb, a clock tower and houses, with a rain cloud and a sun above">
+      <path d="M40 236 Q170 206 300 236 Q430 206 560 236 M40 236 L40 200 Q170 170 300 200 Q430 170 560 200 L560 236 M300 200 L300 236"/>
+      <path d="M70 214 Q130 200 190 212 M70 224 Q130 210 190 222 M410 212 Q470 200 530 214 M410 222 Q470 210 530 224"/>
+      <path d="M110 190 L110 130 L150 130 L150 190 M110 150 L150 150 M120 130 L120 112 L140 112 L140 130 M124 162 L124 176 M136 162 L136 176"/>
+      <path d="M170 186 L170 110 L200 110 L200 186 M176 110 L185 70 L194 110 M185 70 L185 58 M178 130 L192 130 M178 150 L192 150"/>
+      <path d="M230 184 L230 120 L290 120 L290 184 M236 120 C236 84 284 84 284 120 M260 87 L260 72 M240 184 L240 150 Q250 138 260 150 L260 184 M222 184 L222 130 M298 184 L298 130 M220 130 L224 124 L228 130 M296 130 L300 124 L304 130"/>
+      <path d="M320 186 L320 92 L350 92 L350 186 M316 92 L335 72 L354 92 M335 118 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 M335 112 L335 118 L340 121"/>
+      <path d="M380 190 L380 140 L420 140 L420 190 M376 140 L400 122 L424 140 M392 190 L392 168 L408 168 L408 190 M430 190 L430 150 L470 150 L470 190 M440 150 L440 138 L460 138 L460 150"/>
+      <path d="M484 190 L484 140 Q500 112 516 140 L516 190 M492 160 L508 160"/>
+      <path d="M90 60 Q90 40 112 42 Q120 26 140 34 Q158 30 160 50 Q176 52 170 64 L92 64 Z M104 74 L100 86 M124 74 L120 86 M144 74 L140 86"/>
+      <path d="M500 50 m-16 0 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M500 22 L500 14 M500 78 L500 86 M472 50 L464 50 M528 50 L536 50 M480 30 L475 25 M520 30 L525 25"/>
+    </svg>
+  </div>
+  <div class="facts">
+    <div><span>Cities read so far</span><b>5</b></div>
+    <div><span>Years covered</span><b>FY2021-22 to FY2025-26</b></div>
+    <div><span>Climate-related spending traced</span><b>₹47,558 crore</b></div>
+    <div><span>Cities that publish their own climate budget</span><b>2 of 5</b></div>
+    <div><span>Method</span><b>CPEIR-style budget tagging</b></div>
+  </div>
+</div></section>
+
+<section class="band find" id="how"><div class="wrap">
+  <h2>How the ledger works</h2>
+  <p>Indian cities rarely label spending as "climate". It sits inside drainage, sewerage, waste and parks budgets. The ledger finds it in four steps.</p>
+  <ol class="picto">
+    <li>
+      <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M14 66 L14 10 L50 10 L62 22 L62 66 Z M50 10 L50 22 L62 22 M22 32 L54 32 M22 40 L54 40 M22 48 L54 48 M22 56 L42 56 M68 18 L68 62 L24 62"/></svg>
+      <span class="k">STEP 1</span>
+      <h3>Read the budget</h3>
+      <p class="small">The city's own budget documents for five years, every department and line.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M10 22 L60 22 M10 34 L60 34 M10 46 L60 46 M10 58 L60 58 M8 30 L62 30 L62 38 L8 38 Z M8 54 L62 54 L62 62 L8 62 Z M70 12 L80 22 L66 50 L56 50 L56 40 Z M56 50 L52 56"/></svg>
+      <span class="k">STEP 2</span>
+      <h3>Tag the climate lines</h3>
+      <p class="small">Lines whose main job is adaptation or mitigation are tagged as climate-related. These are the proxies.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M44 62 m-12 0 a12 5 0 1 0 24 0 a12 5 0 1 0 -24 0 M32 62 L32 54 M56 62 L56 54 M44 54 m-12 0 a12 5 0 1 0 24 0 a12 5 0 1 0 -24 0 M12 10 Q12 34 40 44 M44 6 L44 40 M76 10 Q76 34 48 44 M8 14 L12 8 L16 14 M40 10 L44 4 L48 10 M72 14 L76 8 L80 14"/></svg>
+      <span class="k">STEP 3</span>
+      <h3>Trace the money</h3>
+      <p class="small">Each tagged line is traced to its source: the city's own funds, central or state schemes, or international lenders.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 88 72" aria-hidden="true"><path d="M44 8 L44 62 M26 64 L62 64 M14 18 L74 18 M14 18 L4 42 L24 42 Z M74 18 L64 42 L84 42 Z M4 42 Q14 52 24 42 M64 42 Q74 52 84 42 M40 8 L48 8"/></svg>
+      <span class="k">STEP 4</span>
+      <h3>Compare and check</h3>
+      <p class="small">Cities are set side by side. Where a city publishes its own climate budget, the two figures are compared.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section class="band" id="cities"><div class="wrap">
+  <h2>Cities in the ledger</h2>
+  <p>Five cities chosen to cover different sizes, regions, climate risks and ways of raising money. More will be added.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="compare" style="padding-top:0"><div class="wrap">
+  <h2>Compare cities</h2>
+  <p id="cmpLead"></p>
+  <div class="figure">
+    <div class="fhead">
+      <div><h3 id="f1t"></h3><p class="small" style="margin:0" id="f1s"></p></div>
+      <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="share" aria-pressed="true">Share of budget</button><button type="button" data-m="growth" aria-pressed="false">Growth</button><button type="button" data-m="mix" aria-pressed="false">Outside funding</button></div>
+    </div>
+    <div class="chips" id="chips" aria-label="Show or hide cities"></div>
+    <div class="fig" id="figLine"><svg class="ch" id="s1" role="img" aria-label="Line chart comparing five cities over five fiscal years"></svg></div>
+    <div id="figMix" hidden>
+      <div class="legend"><span><i style="background:var(--c5)"></i>Central and state schemes</span><span><i style="background:var(--c2)"></i>State-only schemes</span><span><i style="background:var(--c4)"></i>International lenders</span></div>
+      <div class="mix" id="mix"></div>
+    </div>
+    <div class="ffoot"><p id="f1n"></p><button type="button" class="btn" id="copy">Copy data</button></div>
+  </div>
+  <div class="scroll" style="margin-top:24px"><table class="stack" id="t1"></table></div>
+  <p class="small" style="margin-top:10px">Read with care: each city's budget is organised differently, so "total budget" is the closest equivalent line in each (for example, revenue plus scheme accounts in Kolkata). Mumbai uses budget estimates; the other cities use actual spending for most years (see below).</p>
+</div></section>
+
+<section class="band method" id="method"><div class="wrap">
+  <h2>Method &amp; assumptions</h2>
+  <p>The ledger adapts the Climate Public Expenditure and Institutional Review (CPEIR), an approach UNDP and the World Bank have used to track climate spending in national budgets across Asia and the Pacific, and applies it to Indian city budgets. The figures themselves come from each city's published budget; the method decides which lines count and how they are added up.</p>
+  <div class="two" style="margin-top:20px">
+    <div>
+      <h3>Rules applied to every city</h3>
+      <ul>
+        <li><b>Function, not label.</b> A line counts if its main purpose is adaptation or mitigation, whatever it is called.</li>
+        <li><b>Fixed within a city.</b> The same lines are used in every year, so trends are comparable. Lines may differ between cities, because each city's accounts are organised differently.</li>
+        <li><b>Whole lines.</b> A tagged line counts in full; lines are not yet weighted by how climate-relevant they are.</li>
+        <li><b>No double counting.</b> Where grants or loans pay for works already counted, they are shown as a source of money, not added again.</li>
+        <li><b>Checked where possible.</b> Where a city publishes its own climate budget, the two figures are compared.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Which figures each city uses</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>City</th><th>Figures used</th></tr></thead>
+        <tbody>
+          <tr><td data-l="City">Mumbai</td><td data-l="Figures used">Budget estimates, all five years</td></tr>
+          <tr><td data-l="City">Kolkata</td><td data-l="Figures used">Actuals for four years; revised estimate for FY2025-26</td></tr>
+          <tr><td data-l="City">Chennai</td><td data-l="Figures used">Actuals for four years; revised estimate for FY2025-26</td></tr>
+          <tr><td data-l="City">Jaipur</td><td data-l="Figures used">Actuals for three years; revised estimate for FY2024-25; budget estimate for FY2025-26</td></tr>
+          <tr><td data-l="City">Aizawl</td><td data-l="Figures used">Actuals for two years; revised estimate for FY2023-24; budget estimate for FY2024-25; FY2025-26 not yet published</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+  <p style="margin-top:20px">Each city page lists its proxies, what was left out and why, and the questions still open. <a href="/ledger/mumbai/#method">See the full method &amp; assumptions, using Mumbai as the example</a></p>
+</div></section>
+
+<section class="band" id="uses"><div class="wrap">
+  <h2>Who it is for</h2>
+  <p>One set of numbers, read in different ways.</p>
+  <div class="uses">
+    <div><h3>City governments</h3><p class="small">See how their climate spending compares with peers, and where a published climate budget could be made easier to compare.</p></div>
+    <div><h3>State governments</h3><p class="small">Spot cities that need pooled financing or state support to reach lenders they cannot reach alone.</p></div>
+    <div><h3>Union ministries</h3><p class="small">A basis for a common definition of city climate spending, and for tracking how much scheme money is actually spent.</p></div>
+    <div><h3>Development banks and funders</h3><p class="small">Find cities that need finance but are missed because they are less visible, not because they are less ready.</p></div>
+    <div><h3>Researchers and journalists</h3><p class="small">Sourced, reusable figures with the working shown, ready to check and build on.</p></div>
+    <div><h3>Citizens and civil society</h3><p class="small">A plain view of what their city spends to keep it safe from floods, heat and pollution.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="build" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>How it is being built</h2>
+    <p>The City Ledger began as my MSc dissertation at the University of Edinburgh, which reconstructed five years of climate spending for five Indian cities. It is being extended in the open, one city at a time.</p>
+    <p>The method will keep improving. If you work with city budgets and read a line differently, or know of a better source, I would like to hear from you.</p>
+    <div class="cta"><p style="margin:0">Have a correction, a source or a city to suggest?</p><a href="/contact/">Get in touch</a></div>
+  </div>
+  <ol class="road">
+    <li class="done"><span class="when">2026</span><h3>Five cities, five years</h3><p class="small">Mumbai, Kolkata, Chennai, Jaipur and Aizawl, read for FY2021-22 to FY2025-26.</p></li>
+    <li class="done"><span class="when">NOW</span><h3>City pages</h3><p class="small">A page per city with its numbers, proxies and assumptions. Mumbai first.</p></li>
+    <li><span class="when">NEXT</span><h3>Yearly updates</h3><p class="small">Adding each new budget, and replacing estimates with actual spending once published.</p></li>
+    <li><span class="when">LATER</span><h3>More cities and open data</h3><p class="small">State capitals and large cities, with every table downloadable.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <p class="small">All views and calculations are my own. Figures are drawn from publicly available municipal budget documents and may differ from those produced by other methods.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:var(--hf);font-weight:400;font-size:18px">The City Ledger</b><br><span style="opacity:.75">Tracking how India's cities fund climate action</span></div>
+  <div><a href="mailto:climate.cities@gmail.com">climate.cities@gmail.com</a></div>
+</div></footer>
+
+<script>
+{
+const Y=['FY22','FY23','FY24','FY25','FY26'],YL=['FY2021-22','FY2022-23','FY2023-24','FY2024-25','FY2025-26'];
+const D=[
+ {n:'Mumbai',c:'#2f7f9a',st:'Maharashtra · BMC',live:true,
+  s:'Funds its climate works entirely from its own budget: about 12% a year, led by sewage treatment and storm water drains. One of the first Indian cities to publish its own climate budget.',
+  v:[3958.03,5283.54,6555.04,6479.98,8737.64],p:[10.1,11.5,14.6,10.8,11.7],m:[0,0,0]},
+ {n:'Kolkata',c:'#c8413a',st:'West Bengal · KMC',
+  s:'Spends about a fifth of its budget on climate-related works, rising to 31% in FY2025-26 as an ADB-supported environmental programme (KEIIP) scaled up. Draws on both central grants and international loans.',
+  v:[938.22,866.05,900.09,755.35,1904.35],p:[21.8,20.0,24.6,19.1,30.7],m:[2419.84,198.59,1715.15]},
+ {n:'Chennai',c:'#5f9a5a',st:'Tamil Nadu · GCC',
+  s:'The most changeable of the five: climate spending rose to 47% of the budget after the 2021 floods. Storm water drains are funded largely by ADB, KfW and the World Bank. Publishes its own climate budget.',
+  v:[812.46,3122.2,2594.94,1398.21,2086.93],p:[18.7,47.2,35.6,18.8,20.5],m:[125.65,533.19,2644.07]},
+ {n:'Jaipur',c:'#d4a12a',st:'Rajasthan · JMC',
+  s:'A steady quarter of its budget goes to sewerage, waste, gardens and slum improvement. Central Finance Commission grants have grown since FY2024-25; one HUDCO loan is the only other instrument.',
+  v:[124.09,160.13,166.36,337.65,336.81],p:[24.8,25.6,24.6,28.3,26.9],m:[315.08,0,0]},
+ {n:'Aizawl',c:'#5a5aa8',st:'Mizoram · AMC',
+  s:'The smallest budget in the ledger, about ₹60 crore. Central grants can be a large part of it in some years, but spending them on the ground appears to be the harder step.',
+  v:[9.89,10.08,10.43,9.95,null],p:[23.1,22.1,19.0,16.7,null],m:[70.61,0,0]}
+];
+const cr=v=>v==null?'NA':v.toLocaleString('en-IN',{maximumFractionDigits:v<100?1:0});
+const avg=a=>{const x=a.filter(v=>v!=null);return x.reduce((s,v)=>s+v,0)/x.length};
+const idx=d=>d.v.map(v=>v==null?null:v/d.v[0]*100);
+
+const spark=d=>{const W=110,H=38,mx=50,pts=d.p.map((v,i)=>v==null?null:[4+i*(W-8)/4,H-4-(v/mx)*(H-8)]).filter(Boolean);
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${d.c}" stroke-width="2" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="${d.c}"/>`).join('')}</svg>`};
+document.getElementById('cards').innerHTML=D.map(d=>{
+  const tag=d.live?'a href="/ledger/mumbai/"':'div';const end=d.live?'a':'div';
+  return `<${tag} class="card" style="--cc:${d.c}"><h3>${d.n}</h3><span class="st">${d.st}</span><p class="small" style="margin:4px 0 10px;color:var(--ink)">${d.s}</p>
+  <div class="row"><div><b>${avg(d.p).toFixed(1)}%</b><span>of budget, five-year average${d.n==='Aizawl'?' (four years)':''}</span></div>${spark(d)}</div>
+  ${d.live?'<span class="go">Open city page →</span>':'<span class="soon">City page coming soon</span>'}</${end}>`}).join('');
+
+let mode='share';const on=new Set(D.map(d=>d.n));
+const chips=document.getElementById('chips');
+chips.innerHTML=D.map(d=>`<button type="button" aria-pressed="true" data-c="${d.n}" style="--cc:${d.c}"><i></i>${d.n}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.c;
+  if(on.has(n)){if(on.size>1)on.delete(n)}else on.add(n);b.setAttribute('aria-pressed',on.has(n));render()});
+
+const TXT={
+ share:{t:'Climate-related spending as a share of total budget',s:'%, FY2021-22 to FY2025-26',
+  l:'Mumbai spends the smallest share of its budget on climate-related works, though by far the most in rupees. Chennai moves the most from year to year.',
+  n:'Figure 1 · Source: municipal budget documents; author\'s tagging. Aizawl FY2025-26 not yet published.'},
+ growth:{t:'Growth in climate-related spending',s:'Index, FY2021-22 = 100',
+  l:'Climate-related spending more than doubled in four of the five cities between FY2021-22 and FY2025-26. Aizawl stayed flat.',
+  n:'Figure 1 · Source: municipal budget documents; author\'s tagging. Index of ₹ crore values; Aizawl to FY2024-25.'},
+ mix:{t:'Where outside money for climate works comes from',s:'Five-year total, ₹ crore',
+  l:'Mumbai is the only city funding climate works entirely itself. Chennai leans on international lenders; Jaipur and Aizawl on central schemes.',
+  n:'Figure 1 · Source: municipal budget documents; author\'s classification. Central schemes include Finance Commission tied grants. Jaipur also borrowed ₹100 crore from HUDCO, a central public-sector lender; this repayable loan is not shown.'}
+};
+const sv=document.getElementById('s1');
+const draw=()=>{
+  if(mode==='mix')return;
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const narrow=W<520,m={l:narrow?40:52,r:narrow?62:80,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const get=d=>mode==='share'?d.p:idx(d);
+  const max=mode==='share'?50:300,step=mode==='share'?10:50;
+  const y=v=>m.t+ih*(1-v/max),x=i=>m.l+iw*i/4;
+  let g='';
+  for(let v=0;v<=max;v+=step)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="${mode==='growth'&&v===100?'#9a948b':'#e6e1d9'}"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end">${mode==='share'?v+'%':v}</text>`;
+  Y.forEach((t,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${t}</text>`);
+  const ends=[];
+  D.filter(d=>on.has(d.n)).forEach(d=>{const a=get(d);const pts=a.map((v,i)=>v==null?null:[x(i),y(v),v,i]).filter(Boolean);
+    g+=`<path d="M${pts.map(p=>p[0]+' '+p[1]).join(' L')}" fill="none" stroke="${d.c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${d.c}" stroke="#fff" stroke-width="1.5"><title>The City Ledger · Vibhu Saxena</title></circle>`);
+    const L=pts[pts.length-1];ends.push({y:L[1],x:L[0],d});});
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<17)ends[i].y=ends[i-1].y+17;
+  ends.forEach(e=>g+=`<text x="${e.x+8}" y="${e.y+5}" style="fill:${e.d.c};font-weight:600">${e.d.n}</text>`);
+  sv.innerHTML=g;
+};
+new ResizeObserver(draw).observe(sv);
+
+const mixC=['var(--c5)','var(--c2)','var(--c4)'];
+const renderMix=()=>{const mx=Math.max(...D.map(d=>d.m.reduce((a,b)=>a+b,0)));
+  document.getElementById('mix').innerHTML=D.filter(d=>on.has(d.n)).map(d=>{const t=d.m.reduce((a,b)=>a+b,0);
+    return `<span class="nm">${d.n}</span><div class="t">${d.m.map((v,i)=>v?`<i style="width:${v/mx*100}%;background:${mixC[i]}" title="₹${cr(v)} cr"></i>`:'').join('')}</div>
+    <span class="nt">${t?'₹'+cr(t)+' cr: central and state ₹'+cr(d.m[0])+', state-only ₹'+cr(d.m[1])+', international ₹'+cr(d.m[2]):'None identified; funded from its own budget'}</span>`}).join('')};
+
+const table=()=>{const t=document.getElementById('t1');
+  if(mode==='mix'){t.innerHTML='<thead><tr><th>₹ crore, five-year total</th><th class="n">Central and state schemes</th><th class="n">State-only schemes</th><th class="n">International lenders</th></tr></thead><tbody>'+
+    D.map(d=>`<tr><td data-l="City">${d.n}</td>${d.m.map((v,i)=>`<td class="n" data-l="${['Central and state','State-only','International'][i]}">${cr(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';return}
+  t.innerHTML='<thead><tr><th>Climate-related spending, ₹ crore (share of budget)</th>'+YL.map(y=>`<th class="n">${y}</th>`).join('')+'</tr></thead><tbody>'+
+    D.map(d=>`<tr><td data-l="City">${d.n}</td>${d.v.map((v,i)=>`<td class="n" data-l="${YL[i]}">${v==null?'NA':cr(v)+' <span class="mute">('+d.p[i].toFixed(1)+'%)</span>'}</td>`).join('')}</tr>`).join('')+'</tbody>'};
+
+const render=()=>{const T=TXT[mode];
+  document.getElementById('f1t').textContent=T.t;document.getElementById('f1s').textContent=T.s;
+  document.getElementById('cmpLead').textContent=T.l;document.getElementById('f1n').textContent=T.n;
+  document.getElementById('figLine').hidden=mode==='mix';document.getElementById('figMix').hidden=mode!=='mix';
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  mode==='mix'?renderMix():draw();table()};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;render()}));
+render();
+
+document.getElementById('copy').addEventListener('click',async e=>{
+  const rows=mode==='mix'?['City\tCentral and state schemes\tState-only schemes\tInternational lenders',...D.map(d=>d.n+'\t'+d.m.join('\t'))]
+    :['City\t'+YL.join('\t'),...D.map(d=>d.n+'\t'+(mode==='share'?d.p:idx(d).map(v=>v==null?'':v.toFixed(1))).map(v=>v==null?'':v).join('\t'))];
+  try{await navigator.clipboard.writeText(rows.join('\n'));e.target.textContent='Copied'}catch(err){e.target.textContent='Copy not available'}
+  setTimeout(()=>{e.target.textContent='Copy data'},2000)});
+}
+</script>
+</body>
+</html>

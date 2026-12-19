@@ -4,25 +4,250 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vibhu Saxena</title>
-<meta name="description" content="Vibhu Saxena: urban climate finance research. The City Ledger is coming soon.">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="Vibhu Saxena: urban planner and climate finance researcher. Home of The City Ledger, which tracks how Indian cities fund climate action.">
+<meta property="og:title" content="Vibhu Saxena">
+<meta property="og:description" content="Vibhu Saxena: urban planner and climate finance researcher. Home of The City Ledger, which tracks how Indian cities fund climate action.">
+<meta property="og:image" content="https://vibhusaxena.in/logo.png">
+<meta property="og:url" content="https://vibhusaxena.in/">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5d5750,#a59e95);--red:light-dark(#c8371e,#ff6a4d)}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;display:grid;place-items:center;padding:24px}
-main{max-width:560px;border-top:2px solid var(--ink);padding-top:24px}
-h1{font-size:clamp(36px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
-h1 span{color:var(--red)}
-p{margin:0 0 14px;color:var(--mute)}
-a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+/* VOICE personal and considered: a planner's sketchbook, not a startup site
+   IDEA an architect's ink drawing of an Indian city on white lime plaster, framed by jali and plinth steps
+   PICTURE a wide line-drawn skyline (shikhara, Mughal dome, clock tower, water tanks, a half-built frame, a glass tower) in flowing rainbow strokes
+   COLOUR white ground, ink #22201d, sandstone red #9e3b2a for links, kota grey-green #6f7d6b, rules #e6e1d9; rainbow only in the drawings
+   TYPE Martel (gazette serif, has Devanagari) + Mukta (sans, has Devanagari)
+   LAYOUT name and intro across the top, skyline full width beneath, then ruled sections; stacks under 600px */
+:root{color-scheme:light;--hf:'Tiro Devanagari Hindi',Georgia,serif;--bf:Mukta,system-ui,sans-serif;--bg:#fff;--ink:#22201d;--mute:#6a645c;--red:#9e3b2a;--kota:#6f7d6b;--rule:#e6e1d9;--soft:#faf8f4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bf);overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--hf);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(36px,5.5vw,52px);line-height:1.1;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2}
+h3{font-size:19px;line-height:1.3}
+p{margin:0 0 12px;max-width:66ch}
+.mute{color:var(--mute)}
+header{border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--hf);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand svg{width:42px;height:42px}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-size:16px;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--red);color:var(--red);font-weight:600}
+nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede{font-size:20px;line-height:1.5}
+.thesis{font-family:var(--hf);font-size:18px;border-left:3px solid var(--red);padding-left:16px;margin:0}
+.sky{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,36px)}
+.sky *{fill:none;stroke:url(#rb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cap{font-size:14px;color:var(--mute);text-align:right;margin:6px 0 0;max-width:none}
+.jali{display:block;width:100%;height:28px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);border-top:2px solid var(--ink);padding-top:18px}
+.time{display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:2px solid var(--ink)}
+.time>*{padding:12px 0;border-bottom:1px solid var(--rule)}
+.time b{font-family:var(--hf);font-size:16px;color:var(--red);white-space:nowrap}
+.time span{display:block;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+ul.pubs{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+ul.pubs li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.beyond{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;padding:20px;background:var(--soft);border:1px solid var(--rule)}
+.card svg{width:120px;height:150px}
+.card svg *{fill:none;stroke:url(#rb2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{background:var(--soft);border-block:1px solid var(--rule)}
+.note p{font-size:15px;color:var(--mute);max-width:90ch;margin:0}
+.steps{display:block;width:100%;height:36px}
+footer{background:var(--ink);color:#f1ede6}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#f1ede6}
+.tl{position:relative;border-top:2px solid var(--ink);padding:22px 0 0 44px}
+.tl::before{content:"";position:absolute;left:12px;top:22px;bottom:12px;width:4px;border-radius:2px;background:repeating-linear-gradient(#c8413a 0,#e08a2c 50px,#d9b23a 100px,#5f9a5a 150px,#2f7f9a 200px,#5a5aa8 250px,#c8413a 300px)}
+.ev{position:relative;padding-bottom:28px}
+.ev::before{content:"";position:absolute;left:-41px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--c)}
+.yr{display:block;font-family:var(--hf);font-size:15px;color:var(--c);filter:brightness(.8);white-space:nowrap}
+.ev h3{margin:2px 0 0}
+.org{color:var(--mute);font-size:15px;margin:0 0 6px}
+.ev ul{margin:0;padding-left:18px;font-size:16px}
+.ev li{margin-bottom:4px}
+@media(min-width:861px){.two>div:last-child{position:sticky;top:90px}}
+@media(max-width:860px){.work,.beyond{grid-template-columns:minmax(0,1fr)}.two,.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.time{grid-template-columns:minmax(0,1fr)}.time b{padding-bottom:0;border:0}.card{grid-template-columns:80px minmax(0,1fr)}.card svg{width:80px;height:100px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#c8413a"/><stop offset=".17" stop-color="#e08a2c"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".5" stop-color="#5f9a5a"/><stop offset=".67" stop-color="#2f7f9a"/><stop offset=".83" stop-color="#5a5aa8"/><stop offset="1" stop-color="#c8413a"/>
+      
+    </linearGradient>
+    <linearGradient id="rb2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="150" spreadMethod="repeat">
+      <stop offset="0" stop-color="#c8413a"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".66" stop-color="#2f7f9a"/><stop offset="1" stop-color="#c8413a"/>
+    </linearGradient>
+    <pattern id="jali" width="28" height="28" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#d8d1c5" stroke-width="1.2"><circle cx="0" cy="0" r="14"/><circle cx="28" cy="0" r="14"/><circle cx="0" cy="28" r="14"/><circle cx="28" cy="28" r="14"/><circle cx="14" cy="14" r="14"/></g>
+    </pattern>
+  </defs>
+</svg>
+
+<header><div class="wrap">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 100 100" aria-hidden="true" class="sky" style="margin:0">
+      <circle cx="50" cy="50" r="46"/>
+      <path d="M50 4 L70 30 M96 50 L68 36 M80 86 L72 58 M20 86 L42 70 M4 50 L30 64 M20 14 L32 42"/>
+      <path d="M24 74 L24 60 L34 60 L34 74 M28 60 L28 56 L31 56 L31 60"/>
+      <path d="M38 74 C38 58 44 46 48 40 C52 46 58 58 58 74 M48 40 L48 34"/>
+      <path d="M60 74 L60 62 L76 62 L76 74 M62 62 C62 52 74 52 74 62 M68 52 L68 48"/>
+      <path d="M14 74 L86 74"/>
+    </svg>
+    Vibhu Saxena
+  </a>
+  <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/ledger/">The City Ledger</a><a href="/photography/">Photography</a><a href="/contact/">Contact</a></nav>
+</div></header>
+
 <main>
-  <h1>The City <span>Ledger</span></h1>
-  <p>Tracking how India's cities fund climate action. Launching soon.</p>
-  <p>Vibhu Saxena · vibhu0211@gmail.com · <a href="https://www.linkedin.com/in/vibhu-0211">LinkedIn</a></p>
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Vibhu Saxena</h1>
+      <p class="lede">Urban planner and climate finance researcher. I study how money for climate action reaches India's cities, and why so often it doesn't.</p>
+    </div>
+    <p class="thesis">A city can be developed without glass towers its climate cannot carry. Development should fit the place, not a picture of somewhere else.</p>
+  </div>
+
+  <svg class="sky" viewBox="0 0 1200 360" role="img" aria-label="Line drawing of an Indian city: a neem tree, a temple shikhara, houses with rooftop water tanks, a Mughal tomb with minarets, a colonial clock tower, a half-built concrete frame under a crane, a glass tower shimmering in heat, more houses and a kite in the sky">
+    <!-- neem tree -->
+    <path d="M90 330 L92 268 M92 292 L70 262 M92 282 L116 252"/>
+    <circle cx="70" cy="242" r="27"/><circle cx="106" cy="226" r="32"/><circle cx="128" cy="258" r="22"/><circle cx="84" cy="208" r="21"/>
+    <!-- temple shikhara -->
+    <path d="M150 330 L150 312 L310 312 L310 330 M166 312 L166 262 L294 262 L294 312"/>
+    <path d="M216 312 L216 286 Q230 268 244 286 L244 312"/>
+    <path d="M178 262 C184 182 210 124 230 104 C250 124 276 182 282 262"/>
+    <path d="M196 262 C200 196 218 148 230 130 C242 148 260 196 264 262"/>
+    <path d="M214 262 C216 212 224 172 230 160 C236 172 244 212 246 262"/>
+    <ellipse cx="230" cy="99" rx="15" ry="6"/>
+    <path d="M224 93 Q230 80 236 93 M230 82 L230 56 L252 63 L230 70"/>
+    <!-- houses with water tanks -->
+    <path d="M322 330 L322 252 L372 252 L372 330 M372 330 L372 222 L420 222 L420 330 M420 330 L420 270 L462 270 L462 330"/>
+    <path d="M334 268 h10 v14 h-10 z M352 268 h10 v14 h-10 z M334 298 h10 v14 h-10 z M384 238 h10 v14 h-10 z M402 238 h10 v14 h-10 z M384 270 h10 v14 h-10 z M402 270 h10 v14 h-10 z M432 286 h10 v14 h-10 z"/>
+    <path d="M336 252 L336 232 M354 252 L354 232"/><ellipse cx="345" cy="232" rx="9" ry="3"/><path d="M336 232 L336 222 M354 232 L354 222"/><ellipse cx="345" cy="222" rx="9" ry="3"/>
+    <path d="M392 222 L392 206 M408 222 L408 206"/><ellipse cx="400" cy="206" rx="8" ry="3"/>
+    <path d="M440 270 L440 254 M456 270 L456 254"/><ellipse cx="448" cy="254" rx="8" ry="3"/>
+    <path d="M372 244 Q396 252 420 246"/>
+    <!-- Mughal tomb -->
+    <path d="M470 330 L470 300 L650 300 L650 330 M500 300 L500 228 L620 228 L620 300"/>
+    <path d="M538 300 L538 262 Q548 246 560 236 Q572 246 582 262 L582 300"/>
+    <path d="M508 270 L508 250 Q514 242 520 250 L520 270 M600 270 L600 250 Q606 242 612 250 L612 270"/>
+    <path d="M532 228 L532 206 L588 206 L588 228"/>
+    <path d="M528 206 C520 168 548 150 560 124 C572 150 600 168 592 206"/>
+    <path d="M560 124 L560 104"/><circle cx="560" cy="100" r="4"/>
+    <path d="M478 300 L478 184 M488 300 L488 184 M632 300 L632 184 M642 300 L642 184 M476 220 L490 220 M476 250 L490 250 M630 220 L644 220 M630 250 L644 250"/>
+    <path d="M474 184 L492 184 M476 184 Q483 166 490 184 M483 168 L483 160 M628 184 L646 184 M630 184 Q637 166 644 184 M637 168 L637 160"/>
+    <!-- colonial clock tower -->
+    <path d="M668 330 L668 282 L732 282 L732 330 M680 282 L680 152 L720 152 L720 282 M674 152 L726 152 M676 146 L724 146"/>
+    <circle cx="700" cy="186" r="13"/><path d="M700 186 L700 177 M700 186 L707 190"/>
+    <path d="M690 282 L690 254 Q700 242 710 254 L710 282 M690 230 L690 214 M710 230 L710 214"/>
+    <path d="M678 146 L700 104 L722 146 M700 104 L700 90"/>
+    <!-- half-built concrete frame and crane -->
+    <path d="M756 330 L756 172 M796 330 L796 172 M836 330 L836 172 M876 330 L876 212 M752 292 L880 292 M752 252 L880 252 M752 212 L880 212 M752 172 L840 172"/>
+    <path d="M752 172 L750 156 M760 172 L763 154 M792 172 L789 152 M800 172 L804 156 M832 172 L829 155 M840 172 L843 153 M872 212 L870 196 M880 212 L884 197"/>
+    <path d="M766 292 L786 252 M806 252 L826 212" stroke-dasharray="4 5"/>
+    <path d="M904 330 L904 94 M914 330 L914 94 M904 310 L914 290 M904 270 L914 250 M904 230 L914 210 M904 190 L914 170 M904 150 L914 130 M904 110 L914 94"/>
+    <path d="M864 94 L1012 94 M864 104 L1012 104 M909 94 L909 76 L864 94 M909 76 L1012 94 M866 104 L866 118 L882 118 L882 104"/>
+    <path d="M992 104 L992 156 M986 156 L998 156 L992 166"/>
+    <!-- glass tower in heat -->
+    <path d="M930 330 L930 140 L986 128 L986 330 M944 137 L944 330 M958 134 L958 330 M972 131 L972 330 M930 170 L986 162 M930 200 L986 194 M930 230 L986 226 M930 260 L986 258 M930 290 L986 290"/>
+    <path d="M936 116 q6 -6 12 0 t12 0 t12 0 t12 0 M942 102 q6 -6 12 0 t12 0 t12 0"/>
+    <!-- more houses, tanks and a kite -->
+    <path d="M1000 330 L1000 262 L1050 262 L1050 330 M1050 330 L1050 238 L1092 238 L1092 330"/>
+    <path d="M1012 280 h10 v14 h-10 z M1030 280 h10 v14 h-10 z M1062 254 h10 v14 h-10 z M1062 286 h10 v14 h-10 z"/>
+    <path d="M1016 262 L1016 246 M1032 262 L1032 246"/><ellipse cx="1024" cy="246" rx="8" ry="3"/>
+    <path d="M1064 238 L1064 222 M1080 238 L1080 222"/><ellipse cx="1072" cy="222" rx="8" ry="3"/>
+    <path d="M1074 54 L1088 40 L1102 54 L1088 72 Z M1088 40 L1088 72 M1074 54 L1102 54 M1088 72 q-4 10 2 16 q6 6 0 14"/>
+    <path d="M1088 72 C1070 130 1060 180 1072 222" stroke-dasharray="2 6"/>
+    <!-- peepal tree -->
+    <path d="M1150 330 L1148 262 M1148 284 L1128 256 M1148 276 L1170 250"/>
+    <path d="M1112 256 q-18 -6 -10 -24 q-6 -22 16 -26 q6 -22 30 -16 q20 -12 34 8 q22 4 16 26 q10 18 -10 28 q-6 18 -28 10 q-14 12 -30 2 q-14 6 -18 -8 z"/>
+    <path d="M10 330 L1190 330 M10 336 L1190 336"/>
+  </svg>
+  <p class="cap">An older city, asked to look modern.</p>
+</div></section>
+
+<svg class="jali" aria-hidden="true"><rect width="100%" height="100%" fill="url(#jali)"/></svg>
+
+<section class="band"><div class="wrap">
+  <h2>What I work on</h2>
+  <div class="work">
+    <div><h3>Climate finance for cities</h3><p class="mute">How much Indian cities spend on climate, where the money comes from, and why credit ratings, not readiness scores, decide who can borrow. Explored in <a href="/ledger/">The City Ledger</a>.</p></div>
+    <div><h3>Infrastructure that fits the climate</h3><p class="mute">District cooling, sustainable cooling and planning norms. I co-led India's first national district cooling roadmap with GIZ and the Bureau of Energy Efficiency.</p></div>
+    <div><h3>Policy that reaches the ground</h3><p class="mute">From village literacy programmes in Hardoi to national guidelines: why plans stall when ownership is split and finance can't reach the level where decisions are made.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Year by year</h2>
+    <div class="tl">
+      <div class="ev" style="--c:#c8413a"><b class="yr">2026 –</b><h3>Associate, Business Consulting &amp; Research</h3><p class="org">Intellecap, New Delhi</p>
+        <ul><li>Carbon markets policy and regulation</li><li>Climate policy and finance</li><li>Nature-based solutions (NbS)</li></ul></div>
+      <div class="ev" style="--c:#e08a2c"><b class="yr">2025 – 26</b><h3>MSc Climate Change Finance and Investment</h3><p class="org">University of Edinburgh Business School · scholarship holder</p>
+        <ul><li>A study of 34 Indian capitals: who gets climate finance, and why</li><li>Carbon pricing pathways across 41 jurisdictions, for a carbon advisory firm</li></ul></div>
+      <div class="ev" style="--c:#d9b23a"><b class="yr">2022 – 25</b><h3>Project Associate → Research Associate</h3><p class="org">Alliance for an Energy Efficient Economy, New Delhi</p>
+        <ul><li>India's first national district cooling roadmap, with the national government</li><li>Climate-fit cooling in national urban planning guidelines</li><li>Project preparation for a smart city, cross-country policy research and global forums from the G20 to the Clean Energy Ministerial</li></ul></div>
+      <div class="ev" style="--c:#5f9a5a"><b class="yr">2021 – 22</b><h3>Project Associate</h3><p class="org">HCL Foundation, Hardoi, Uttar Pradesh</p>
+        <ul><li>An integrated rural programme reaching about 600,000 people</li><li>Leading an adult literacy programme in the field, and redesigning it around what the data showed</li></ul></div>
+      <div class="ev" style="--c:#2f7f9a"><b class="yr">2019</b><h3>Planning Intern</h3><p class="org">Town and Country Planning Department, Goa</p>
+        <ul><li>A zonal plan for Panaji under the national AMRUT mission</li></ul></div>
+      <div class="ev" style="--c:#5a5aa8"><b class="yr">2017 – 21</b><h3>Bachelor of Planning</h3><p class="org">School of Planning and Architecture, New Delhi</p>
+        <ul><li>A plan for an energy self-sufficient Surat</li><li>Field studios on development plans across Indian cities</li></ul></div>
+    </div>
+  </div>
+  <div>
+    <h2>Publications</h2>
+    <ul class="pubs">
+      <li>GIZ, BEE and Ministry of Power (2025). <i>District Cooling Roadmap for India.</i></li>
+      <li>AEEE (2026). <i>Technologies for Net-Zero Airports.</i></li>
+      <li>Singh and Saxena (2025). Cooling the future: making district cooling core infrastructure in India's urban strategy. AEEE Blog.</li>
+      <li>Saxena, Singh and Sharma (2024). District cooling and India's city gas distribution infrastructure. <i>Hot/Cool</i>, 2024(2).</li>
+    </ul>
+    <p class="mute" style="margin-top:12px;font-size:15px">Full CV on request, through the <a href="/contact/">contact form</a>.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Beyond work</h2>
+  <div class="beyond">
+    <a class="card" href="/photography/" style="color:inherit;text-decoration:none">
+      <svg viewBox="0 0 120 150" aria-hidden="true"><path d="M10 148 L10 60 Q10 30 60 6 Q110 30 110 60 L110 148 Z"/><path d="M22 148 L22 64 Q22 40 60 20 Q98 40 98 64 L98 148"/><circle cx="60" cy="92" r="22"/><path d="M60 70 L72 86 M82 92 L68 98 M60 114 L52 100 M38 92 L52 86"/></svg>
+      <div><h3>Photography</h3><p class="mute" style="margin:0">Selected photographs and the stories behind them: why I stopped, and what the frame says about the city. <span style="color:var(--red)">Through the Aperture, coming soon.</span></p></div>
+    </a>
+    <div class="card">
+      <svg viewBox="0 0 120 150" aria-hidden="true"><path d="M14 96 Q60 132 106 96 M10 96 L110 96"/><path d="M40 84 q-6 -14 4 -24 q8 -10 0 -22 M60 82 q-6 -16 4 -26 q8 -12 0 -26 M80 84 q-6 -14 4 -24 q8 -10 0 -22"/><path d="M30 128 L90 128"/></svg>
+      <div><h3>Cooking</h3><p class="mute" style="margin:0">Something is simmering here. More soon.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band note"><div class="wrap">
+  <p><b style="color:var(--ink)">All views and calculations are my own.</b> They do not represent any employer or institution. Figures in The City Ledger come from published municipal budgets; which lines count as climate finance rests on stated assumptions, set out in <a href="/ledger/mumbai/#method">Method &amp; assumptions</a>.</p>
+</div></section>
 </main>
+
+<svg class="steps" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36 L0 28 L120 28 L120 20 L240 20 L240 12 L360 12 L360 4 L840 4 L840 12 L960 12 L960 20 L1080 20 L1080 28 L1200 28 L1200 36 Z" fill="#22201d"/></svg>
+<footer class="band" style="padding-top:20px"><div class="wrap">
+  <div><b style="font-family:var(--hf)">Vibhu Saxena</b><br><span style="opacity:.75">Urban planner · climate finance · Delhi</span></div>
+  <div><a href="mailto:climate.cities@gmail.com">climate.cities@gmail.com</a><br><a href="https://www.linkedin.com/in/vibhu-0211">LinkedIn</a></div>
+</div></footer>
+
+
+<script>
+{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.flow').forEach(a=>a.remove())}
+}
+</script>
 </body>
 </html>
