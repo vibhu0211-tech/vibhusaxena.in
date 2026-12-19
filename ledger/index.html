@@ -9,6 +9,7 @@
 <meta property="og:description" content="The City Ledger reads Indian municipal budgets line by line to show how much cities spend on climate action and where that money comes from.">
 <meta property="og:image" content="https://vibhusaxena.in/logo.png">
 <meta property="og:url" content="https://vibhusaxena.in/ledger/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
@@ -139,6 +140,7 @@ a.card:hover{border-color:var(--cc)}
 .road h3{margin:2px 0 4px}
 @media(max-width:860px){.picto{grid-template-columns:repeat(2,minmax(0,1fr))}.picto li:nth-child(3){padding-left:0;border-left:0}.picto li:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:520px){.picto{grid-template-columns:minmax(0,1fr)}.picto li,.picto li+li{padding-left:0;border-left:0}.picto li+li{border-top:1px solid var(--rule)}}
+.logo{display:flex;align-items:center}.logo svg{width:46px;height:46px;display:block}
 </style>
 </head>
 <body>
@@ -150,7 +152,7 @@ a.card:hover{border-color:var(--cc)}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="/">Vibhu Saxena</a>
+    <a class="brand logo" href="/" aria-label="Vibhu Saxena, home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgx" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#c8413a"/><stop offset=".17" stop-color="#e08a2c"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".5" stop-color="#5f9a5a"/><stop offset=".67" stop-color="#2f7f9a"/><stop offset=".83" stop-color="#5a5aa8"/><stop offset="1" stop-color="#c8413a"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="100 0" dur="8s" repeatCount="indefinite"/></linearGradient></defs><g fill="none" stroke="url(#lgx)" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46" stroke-width="4.5"/><path stroke-width="4.5" d="M50 4 L60 18 M92 38 L78 42 M8 38 L22 42"/><path stroke-width="3" opacity=".55" d="M42 74 V50 C42 36 62 36 62 50 V74 M52 39 V31 M70 74 V32 M67 32 H73 M67 46 H73"/><path stroke-width="3.6" opacity=".8" d="M18 74 V40 H34 V74 M18 50 H34 M18 60 H34 M22 40 V35 H30 V40"/><path stroke-width="4.5" d="M11 74 H89 M30 74 V62 L41 56 L52 62 V74 M52 74 V60 H64 V74 M58 60 V56 M80 74 V64 M80 57 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/></g></svg></a>
     <nav aria-label="Main"><a href="/">Home</a><a href="/ledger/" aria-current="page">The City Ledger</a><a href="/photography/">Photography</a><a href="/contact/">Contact</a></nav>
   </div>
   <div class="sub"><div class="in" aria-label="On this page">
@@ -412,5 +414,6 @@ document.getElementById('copy').addEventListener('click',async e=>{
   setTimeout(()=>{e.target.textContent='Copy data'},2000)});
 }
 </script>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations());</script>
 </body>
 </html>
