@@ -9,6 +9,7 @@
 <meta property="og:description" content="Vibhu Saxena: urban planner and climate finance researcher. Home of The City Ledger, which tracks how Indian cities fund climate action.">
 <meta property="og:image" content="https://vibhusaxena.in/logo.png">
 <meta property="og:url" content="https://vibhusaxena.in/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
@@ -76,6 +77,17 @@ footer a{color:#f1ede6}
 @media(min-width:861px){.two>div:last-child{position:sticky;top:90px}}
 @media(max-width:860px){.work,.beyond{grid-template-columns:minmax(0,1fr)}.two,.intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.time{grid-template-columns:minmax(0,1fr)}.time b{padding-bottom:0;border:0}.card{grid-template-columns:80px minmax(0,1fr)}.card svg{width:80px;height:100px}}
+.logo{display:flex;align-items:center}.logo svg{width:46px;height:46px;display:block}
+h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
+.lead{font-size:clamp(18px,1.6vw,20px);max-width:56ch}
+.city{display:block;width:100%;height:auto;margin-top:clamp(8px,2vw,20px)}
+.city *{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.city .fa{stroke:url(#g1);stroke-width:1;opacity:.28}
+.city .bk{stroke:url(#g1);stroke-width:1.3;opacity:.62}
+.city .md{stroke:url(#g2);stroke-width:1.7;opacity:.78}
+.city .fr{stroke:url(#g3);stroke-width:2.1}
+@media(max-width:600px){.city{height:200px}}
+
 </style>
 </head>
 <body>
@@ -88,93 +100,65 @@ footer a{color:#f1ede6}
     <linearGradient id="rb2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="150" spreadMethod="repeat">
       <stop offset="0" stop-color="#c8413a"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".66" stop-color="#2f7f9a"/><stop offset="1" stop-color="#c8413a"/>
     </linearGradient>
-    <pattern id="jali" width="28" height="28" patternUnits="userSpaceOnUse">
+    <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="0" spreadMethod="repeat">
+    <stop offset="0" stop-color="#c8413a"/><stop offset=".17" stop-color="#e08a2c"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".5" stop-color="#5f9a5a"/><stop offset=".67" stop-color="#2f7f9a"/><stop offset=".83" stop-color="#5a5aa8"/><stop offset="1" stop-color="#c8413a"/>
+    <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="520 0" dur="16s" repeatCount="indefinite"/>
+  </linearGradient>
+  <linearGradient id="g2" href="#g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="420" y2="0" spreadMethod="repeat">
+    <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="420 0" dur="10s" repeatCount="indefinite"/>
+  </linearGradient>
+  <linearGradient id="g3" href="#g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0" spreadMethod="repeat">
+    <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="340 0" dur="6s" repeatCount="indefinite"/>
+  </linearGradient>
+  <pattern id="jali" width="28" height="28" patternUnits="userSpaceOnUse">
       <g fill="none" stroke="#d8d1c5" stroke-width="1.2"><circle cx="0" cy="0" r="14"/><circle cx="28" cy="0" r="14"/><circle cx="0" cy="28" r="14"/><circle cx="28" cy="28" r="14"/><circle cx="14" cy="14" r="14"/></g>
     </pattern>
   </defs>
 </svg>
 
 <header><div class="wrap">
-  <a class="brand" href="/">
-    <svg viewBox="0 0 100 100" aria-hidden="true" class="sky" style="margin:0">
-      <circle cx="50" cy="50" r="46"/>
-      <path d="M50 4 L70 30 M96 50 L68 36 M80 86 L72 58 M20 86 L42 70 M4 50 L30 64 M20 14 L32 42"/>
-      <path d="M24 74 L24 60 L34 60 L34 74 M28 60 L28 56 L31 56 L31 60"/>
-      <path d="M38 74 C38 58 44 46 48 40 C52 46 58 58 58 74 M48 40 L48 34"/>
-      <path d="M60 74 L60 62 L76 62 L76 74 M62 62 C62 52 74 52 74 62 M68 52 L68 48"/>
-      <path d="M14 74 L86 74"/>
-    </svg>
-    Vibhu Saxena
-  </a>
+  <a class="brand logo" href="/" aria-label="Vibhu Saxena, home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgx" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#c8413a"/><stop offset=".17" stop-color="#e08a2c"/><stop offset=".33" stop-color="#d9b23a"/><stop offset=".5" stop-color="#5f9a5a"/><stop offset=".67" stop-color="#2f7f9a"/><stop offset=".83" stop-color="#5a5aa8"/><stop offset="1" stop-color="#c8413a"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="100 0" dur="8s" repeatCount="indefinite"/></linearGradient></defs><g fill="none" stroke="url(#lgx)" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46" stroke-width="4.5"/><path stroke-width="4.5" d="M50 4 L60 18 M92 38 L78 42 M8 38 L22 42"/><path stroke-width="3" opacity=".55" d="M42 74 V50 C42 36 62 36 62 50 V74 M52 39 V31 M70 74 V32 M67 32 H73 M67 46 H73"/><path stroke-width="3.6" opacity=".8" d="M18 74 V40 H34 V74 M18 50 H34 M18 60 H34 M22 40 V35 H30 V40"/><path stroke-width="4.5" d="M11 74 H89 M30 74 V62 L41 56 L52 62 V74 M52 74 V60 H64 V74 M58 60 V56 M80 74 V64 M80 57 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/></g></svg></a>
   <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/ledger/">The City Ledger</a><a href="/photography/">Photography</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <main>
-<section class="band" style="padding-bottom:0"><div class="wrap">
-  <div class="intro">
-    <div>
-      <h1>Vibhu Saxena</h1>
-      <p class="lede">Urban planner and climate finance researcher. I study how money for climate action reaches India's cities, and why so often it doesn't.</p>
-    </div>
-    <p class="thesis">A city can be developed without glass towers its climate cannot carry. Development should fit the place, not a picture of somewhere else.</p>
-  </div>
+<section class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1 class="hl">Cities, climate, and the money in between.</h1>
+  <p class="lead">I'm Vibhu Saxena, an urban planner and climate finance researcher. I study how money for climate action reaches India's cities, and why so often it doesn't.</p>
 
-  <svg class="sky" viewBox="0 0 1200 360" role="img" aria-label="Line drawing of an Indian city: a neem tree, a temple shikhara, houses with rooftop water tanks, a Mughal tomb with minarets, a colonial clock tower, a half-built concrete frame under a crane, a glass tower shimmering in heat, more houses and a kite in the sky">
-    <!-- neem tree -->
-    <path d="M90 330 L92 268 M92 292 L70 262 M92 282 L116 252"/>
-    <circle cx="70" cy="242" r="27"/><circle cx="106" cy="226" r="32"/><circle cx="128" cy="258" r="22"/><circle cx="84" cy="208" r="21"/>
-    <!-- temple shikhara -->
-    <path d="M150 330 L150 312 L310 312 L310 330 M166 312 L166 262 L294 262 L294 312"/>
-    <path d="M216 312 L216 286 Q230 268 244 286 L244 312"/>
-    <path d="M178 262 C184 182 210 124 230 104 C250 124 276 182 282 262"/>
-    <path d="M196 262 C200 196 218 148 230 130 C242 148 260 196 264 262"/>
-    <path d="M214 262 C216 212 224 172 230 160 C236 172 244 212 246 262"/>
-    <ellipse cx="230" cy="99" rx="15" ry="6"/>
-    <path d="M224 93 Q230 80 236 93 M230 82 L230 56 L252 63 L230 70"/>
-    <!-- houses with water tanks -->
-    <path d="M322 330 L322 252 L372 252 L372 330 M372 330 L372 222 L420 222 L420 330 M420 330 L420 270 L462 270 L462 330"/>
-    <path d="M334 268 h10 v14 h-10 z M352 268 h10 v14 h-10 z M334 298 h10 v14 h-10 z M384 238 h10 v14 h-10 z M402 238 h10 v14 h-10 z M384 270 h10 v14 h-10 z M402 270 h10 v14 h-10 z M432 286 h10 v14 h-10 z"/>
-    <path d="M336 252 L336 232 M354 252 L354 232"/><ellipse cx="345" cy="232" rx="9" ry="3"/><path d="M336 232 L336 222 M354 232 L354 222"/><ellipse cx="345" cy="222" rx="9" ry="3"/>
-    <path d="M392 222 L392 206 M408 222 L408 206"/><ellipse cx="400" cy="206" rx="8" ry="3"/>
-    <path d="M440 270 L440 254 M456 270 L456 254"/><ellipse cx="448" cy="254" rx="8" ry="3"/>
-    <path d="M372 244 Q396 252 420 246"/>
-    <!-- Mughal tomb -->
-    <path d="M470 330 L470 300 L650 300 L650 330 M500 300 L500 228 L620 228 L620 300"/>
-    <path d="M538 300 L538 262 Q548 246 560 236 Q572 246 582 262 L582 300"/>
-    <path d="M508 270 L508 250 Q514 242 520 250 L520 270 M600 270 L600 250 Q606 242 612 250 L612 270"/>
-    <path d="M532 228 L532 206 L588 206 L588 228"/>
-    <path d="M528 206 C520 168 548 150 560 124 C572 150 600 168 592 206"/>
-    <path d="M560 124 L560 104"/><circle cx="560" cy="100" r="4"/>
-    <path d="M478 300 L478 184 M488 300 L488 184 M632 300 L632 184 M642 300 L642 184 M476 220 L490 220 M476 250 L490 250 M630 220 L644 220 M630 250 L644 250"/>
-    <path d="M474 184 L492 184 M476 184 Q483 166 490 184 M483 168 L483 160 M628 184 L646 184 M630 184 Q637 166 644 184 M637 168 L637 160"/>
-    <!-- colonial clock tower -->
-    <path d="M668 330 L668 282 L732 282 L732 330 M680 282 L680 152 L720 152 L720 282 M674 152 L726 152 M676 146 L724 146"/>
-    <circle cx="700" cy="186" r="13"/><path d="M700 186 L700 177 M700 186 L707 190"/>
-    <path d="M690 282 L690 254 Q700 242 710 254 L710 282 M690 230 L690 214 M710 230 L710 214"/>
-    <path d="M678 146 L700 104 L722 146 M700 104 L700 90"/>
-    <!-- half-built concrete frame and crane -->
-    <path d="M756 330 L756 172 M796 330 L796 172 M836 330 L836 172 M876 330 L876 212 M752 292 L880 292 M752 252 L880 252 M752 212 L880 212 M752 172 L840 172"/>
-    <path d="M752 172 L750 156 M760 172 L763 154 M792 172 L789 152 M800 172 L804 156 M832 172 L829 155 M840 172 L843 153 M872 212 L870 196 M880 212 L884 197"/>
-    <path d="M766 292 L786 252 M806 252 L826 212" stroke-dasharray="4 5"/>
-    <path d="M904 330 L904 94 M914 330 L914 94 M904 310 L914 290 M904 270 L914 250 M904 230 L914 210 M904 190 L914 170 M904 150 L914 130 M904 110 L914 94"/>
-    <path d="M864 94 L1012 94 M864 104 L1012 104 M909 94 L909 76 L864 94 M909 76 L1012 94 M866 104 L866 118 L882 118 L882 104"/>
-    <path d="M992 104 L992 156 M986 156 L998 156 L992 166"/>
-    <!-- glass tower in heat -->
-    <path d="M930 330 L930 140 L986 128 L986 330 M944 137 L944 330 M958 134 L958 330 M972 131 L972 330 M930 170 L986 162 M930 200 L986 194 M930 230 L986 226 M930 260 L986 258 M930 290 L986 290"/>
-    <path d="M936 116 q6 -6 12 0 t12 0 t12 0 t12 0 M942 102 q6 -6 12 0 t12 0 t12 0"/>
-    <!-- more houses, tanks and a kite -->
-    <path d="M1000 330 L1000 262 L1050 262 L1050 330 M1050 330 L1050 238 L1092 238 L1092 330"/>
-    <path d="M1012 280 h10 v14 h-10 z M1030 280 h10 v14 h-10 z M1062 254 h10 v14 h-10 z M1062 286 h10 v14 h-10 z"/>
-    <path d="M1016 262 L1016 246 M1032 262 L1032 246"/><ellipse cx="1024" cy="246" rx="8" ry="3"/>
-    <path d="M1064 238 L1064 222 M1080 238 L1080 222"/><ellipse cx="1072" cy="222" rx="8" ry="3"/>
-    <path d="M1074 54 L1088 40 L1102 54 L1088 72 Z M1088 40 L1088 72 M1074 54 L1102 54 M1088 72 q-4 10 2 16 q6 6 0 14"/>
-    <path d="M1088 72 C1070 130 1060 180 1072 222" stroke-dasharray="2 6"/>
-    <!-- peepal tree -->
-    <path d="M1150 330 L1148 262 M1148 284 L1128 256 M1148 276 L1170 250"/>
-    <path d="M1112 256 q-18 -6 -10 -24 q-6 -22 16 -26 q6 -22 30 -16 q20 -12 34 8 q22 4 16 26 q10 18 -10 28 q-6 18 -28 10 q-14 12 -30 2 q-14 6 -18 -8 z"/>
-    <path d="M10 330 L1190 330 M10 336 L1190 336"/>
+  <svg class="city" preserveAspectRatio="xMidYMax slice" viewBox="0 76 1200 238" role="img" aria-label="Layered line drawing of an Indian city. Far behind: a sun, modest towers, a temple gateway tower, a large mosque dome with minarets and a water tower. In the middle: a colonial clock tower, apartment blocks with water tanks and air conditioners, a haveli with a carved window, a metro train on its viaduct and a church spire. In front: informal houses with tin roofs, a neem tree with a small shrine, an electric pole with sagging wires, a tea stall, shops with shutters, a cycle rickshaw and a kite.">
+    <g class="fa"><path d="M0 300 V253 H28 V263 H47 V226 H68 V245 H102 V219 H133 V218 H153 V257 H189 V265 H227 V266 H257 V255 H276 V257 H298 V249 H333 V248 H369 V264 H404 V246 H441 V218 H476 V214 H508 V249 H533 V262 H558 V209 H592 V215 H633 V257 H653 V229 H676 V219 H709 V263 H748 V232 H784 V209 H813 V264 H845 V212 H871 V265 H891 V215 H918 V228 H948 V227 H980 V209 H1001 V236 H1043 V222 H1068 V209 H1113 V221 H1145 V255 H1191 V237 H1200 V300"/><path d="M74 245 V237 H84 V245 M108 219 V211 H118 V219 M304 249 V241 H314 V249 M598 215 V207 H608 V215 M682 219 V211 H692 V219 M897 215 V207 H907 V215 M924 228 V220 H934 V228 M954 227 V219 H964 V227 M1007 236 V228 H1017 V236 M1074 209 V201 H1084 V209 "/></g>
+    <g class="bk">
+      <circle cx="975" cy="112" r="28"/>
+      <path d="M78 300 V140 H118 V300 M78 170 H118 M78 200 H118 M78 230 H118 M98 140 V126"/>
+      <path d="M272 300 V204 H278 V184 H284 V164 H290 V146 H314 V164 H320 V184 H326 V204 H332 V300 M290 146 Q302 132 314 146 M296 204 V216 M308 204 V216 M296 176 V186 M308 176 V186"/>
+      <path d="M500 300 V236 H624 V300 M516 236 C516 182 608 182 608 236 M562 190 V170 M556 176 H568 M488 300 V186 M484 186 H492 L488 176 Z M636 300 V186 M632 186 H640 L636 176 Z M484 214 H492 M632 214 H640"/>
+      <path d="M770 300 V128 H808 V300 M770 150 H808 M770 175 H808 M770 200 H808 M778 128 V116 H800 V128"/>
+      <path d="M868 300 L880 222 M904 300 L892 222 M872 260 H900 M866 222 H906 V200 H866 Z M866 200 L886 188 L906 200"/>
+      <path d="M1050 300 V158 H1086 V300 M1050 184 H1086 M1050 210 H1086 M1068 158 V146"/>
+    </g>
+    <g class="md">
+      <path d="M140 300 V236 H262 V300 M140 252 H262 M156 300 V276 Q164 264 172 276 V300 M188 300 V276 Q196 264 204 276 V300 M220 300 V276 Q228 264 236 276 V300 M186 236 V168 H216 V236 M186 168 L201 148 L216 168 M201 188 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M201 182 V188 L206 191 M140 236 L150 228 H252 L262 236"/>
+      <path d="M368 300 V164 H452 V300 M368 190 H452 M368 216 H452 M368 242 H452 M368 268 H452 M382 164 V150 H396 V164 M389 150 m-7 0 a7 3 0 1 0 14 0 a7 3 0 1 0 -14 0 M426 164 V150 H440 V164 M433 150 m-7 0 a7 3 0 1 0 14 0 a7 3 0 1 0 -14 0 M378 198 h12 v10 h-12 Z M430 224 h12 v10 h-12 Z M378 250 h12 v10 h-12 Z M410 172 h14 M410 198 h14"/>
+      <path d="M520 300 V246 H612 V300 M540 246 Q566 226 592 246 M566 232 V224 M548 286 V270 Q566 256 584 270 V286 Z M548 286 H584 M528 300 V270 M604 300 V270 M520 258 H612"/>
+      <path d="M650 248 H904 M650 256 H904 M684 256 V300 M676 256 L684 264 L692 256 M788 256 V300 M780 256 L788 264 L796 256 M884 256 V300 M876 256 L884 264 L892 256 M712 248 V234 Q712 228 718 228 H842 Q848 228 848 234 V248 M722 236 h16 M746 236 h16 M770 236 h16 M794 236 h16 M818 236 h16"/>
+      <path d="M940 300 V176 H1012 V300 M940 200 H1012 M940 224 H1012 M940 248 H1012 M940 272 H1012 M950 176 V162 H964 V176 M988 176 V162 H1002 V176 M996 206 h10 v10 h-10 Z M946 232 h10 v10 h-10 Z"/>
+      <path d="M1100 300 V222 H1134 V300 M1100 222 L1117 172 L1134 222 M1117 172 V158 M1111 164 H1123 M1110 300 V280 Q1117 270 1124 280 V300"/>
+    <path d="M458 300 V226 H498 V300 M458 250 H498 M458 274 H498 M466 234 h10 v8 h-10 Z M482 258 h10 v8 h-10 Z M498 300 L478 274 M470 226 V214 H484 V226"/>
+      <path d="M1016 300 V236 H1060 V300 M1016 258 H1060 M1024 300 V284 H1036 V300 M1044 244 h10 v8 h-10 Z M1012 236 L1038 222 L1064 236"/>
+    </g>
+    <g class="fr">
+      <path d="M0 300 H1200 M0 308 H1200"/>
+      <path d="M14 300 V264 L44 254 V300 M44 300 V252 H80 V300 M40 254 L84 246 M48 252 V232 H74 V252 M44 234 L78 228 M80 300 V272 Q96 262 112 272 V300 M56 300 V280 H68 V300 M20 274 h12 v10 h-12 Z M112 300 V268 L132 262 V300 M90 228 L120 228 M96 228 Q99 236 102 228 M108 228 Q111 236 114 228"/>
+      <path d="M318 300 V266 M318 270 L306 258 M318 276 L330 262 M318 260 m-30 0 c-6 -22 14 -34 30 -26 c14 -12 38 -2 34 18 c10 12 -6 28 -20 22 c-10 10 -30 8 -34 -2 c-14 2 -18 -8 -10 -12 Z M300 300 V288 H312 V300 M302 288 L306 282 L310 288"/>
+      <path d="M354 300 V212 M342 220 H366 M346 228 H362 M354 220 Q498 258 648 232 M354 228 Q430 252 520 246 M354 220 Q250 244 140 238"/>
+      <path d="M644 268 L702 268 L696 280 L650 280 Z M656 268 L654 280 M668 268 L668 280 M680 268 L682 280 M690 268 L692 280 M650 300 V284 H696 V300 M662 284 V278 M668 284 V276 Q668 272 672 272 H676 V284 M660 266 q-3 -6 0 -12 M672 264 q-3 -6 0 -12"/>
+      <path d="M722 300 V256 H782 V300 M722 270 H782 M728 300 V278 H776 V300 M728 284 H776 M728 290 H776 M730 262 H774 M764 256 V244 H776 V256 M770 244 m-6 0 a6 2.5 0 1 0 12 0 a6 2.5 0 1 0 -12 0 M786 300 V262 H836 V300 M792 300 V280 H830 V300 M792 286 H830 M792 292 H830 M812 262 V248 M806 252 Q812 244 818 252"/>
+      <path d="M1000 300 m-11 -10 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M1052 300 m-11 -10 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M1000 290 L1020 270 H1040 L1052 290 M1022 270 V254 H1054 V272 M1022 254 Q1038 246 1054 254 M1020 270 L1012 262 H1004"/>
+      <path d="M1166 300 V262 M1166 268 L1154 256 M1166 274 L1178 260 M1166 258 m-26 0 c-6 -20 12 -30 26 -24 c12 -10 34 -2 30 16 c8 12 -6 24 -18 20 c-10 8 -26 6 -30 -2 c-12 2 -16 -6 -8 -10 Z"/>
+      <path d="M1128 112 L1140 98 L1152 112 L1140 128 Z M1128 112 H1152 M1140 98 V128 M1140 128 Q1130 150 1146 170 Q1158 190 1140 212"/>
+    </g>
   </svg>
-  <p class="cap">An older city, asked to look modern.</p>
 </div></section>
 
 <svg class="jali" aria-hidden="true"><rect width="100%" height="100%" fill="url(#jali)"/></svg>
@@ -249,5 +233,6 @@ footer a{color:#f1ede6}
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.flow').forEach(a=>a.remove())}
 }
 </script>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations());</script>
 </body>
 </html>
