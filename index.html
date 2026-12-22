@@ -79,7 +79,10 @@ footer a{color:#f1ede6}
 @media(max-width:600px){.time{grid-template-columns:minmax(0,1fr)}.time b{padding-bottom:0;border:0}.card{grid-template-columns:80px minmax(0,1fr)}.card svg{width:80px;height:100px}}
 .logo{display:flex;align-items:center}.logo svg{width:46px;height:46px;display:block}
 h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
-.lead{font-size:clamp(18px,1.6vw,20px);max-width:56ch}
+.herogrid{display:grid;gap:8px 56px;align-items:end}
+.lead{font-size:clamp(17px,1.4vw,19px);max-width:56ch}
+.lead p{margin:0 0 10px}
+@media(min-width:900px){.herogrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.herogrid h1.hl{margin:0}.lead p:last-child{margin:0}}
 .city{display:block;width:100%;height:auto;margin-top:clamp(8px,2vw,20px)}
 .city *{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .city .fa{stroke:url(#g1);stroke-width:1;opacity:.28}
@@ -178,8 +181,14 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
 
 <main>
 <section class="band" style="padding-bottom:12px"><div class="wrap">
+  <div class="herogrid">
   <h1 class="hl">Cities, climate, and the money in between.</h1>
-  <p class="lead">I'm Vibhu Saxena, an urban planner and climate finance researcher. I study how climate finance reaches India's cities, and why it so often falls short.</p>
+  <div class="lead">
+    <p>I'm Vibhu Saxena, a development practitioner working on the gap between what policy intends and what actually happens on the ground.</p>
+    <p>I have worked at both ends of it, running village-level programmes in rural India and contributing to national policy with ministries and development partners.</p>
+    <p>Alongside my work, I'm building <a href="/ledger/">The City Ledger</a>, an independent project that grew out of my MSc research and tracks how India's cities pay for climate action.</p>
+  </div>
+  </div>
 
   <svg class="city" preserveAspectRatio="xMidYMax slice" viewBox="0 76 1200 238" role="img" aria-label="Layered line drawing of an Indian city. Far behind: a sun, modest towers, a temple gateway tower, a large mosque dome with minarets and a water tower. In the middle: a colonial clock tower, apartment blocks with water tanks and air conditioners, a haveli with a carved window, a metro train on its viaduct and a church spire. In front: informal houses with tin roofs, a neem tree with a small shrine, an electric pole with sagging wires, a tea stall, shops with shutters, a cycle rickshaw and a kite.">
     <g class="fa"><path d="M0 300 V253 H28 V263 H47 V226 H68 V245 H102 V219 H133 V218 H153 V257 H189 V265 H227 V266 H257 V255 H276 V257 H298 V249 H333 V248 H369 V264 H404 V246 H441 V218 H476 V214 H508 V249 H533 V262 H558 V209 H592 V215 H633 V257 H653 V229 H676 V219 H709 V263 H748 V232 H784 V209 H813 V264 H845 V212 H871 V265 H891 V215 H918 V228 H948 V227 H980 V209 H1001 V236 H1043 V222 H1068 V209 H1113 V221 H1145 V255 H1191 V237 H1200 V300"/><path d="M74 245 V237 H84 V245 M108 219 V211 H118 V219 M304 249 V241 H314 V249 M598 215 V207 H608 V215 M682 219 V211 H692 V219 M897 215 V207 H907 V215 M924 228 V220 H934 V228 M954 227 V219 H964 V227 M1007 236 V228 H1017 V236 M1074 209 V201 H1084 V209 "/></g>
@@ -223,7 +232,7 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
   <div class="work">
     <div><h3>Climate finance for cities</h3><p class="mute">I look at how much India's cities spend on climate action and where that money comes from. Along the way, I found that a city's credit rating often matters more than its climate readiness in deciding whether it can borrow. I explore this in <a href="/ledger/">The City Ledger</a>.</p></div>
     <div><h3>Cooling that fits the climate</h3><p class="mute">As India gets hotter, everyone deserves to stay cool without overheating the planet. I work on district cooling and on planning norms that suit our climate. At AEEE, I co-led India's first national District Cooling Roadmap with GIZ and the Bureau of Energy Efficiency.</p></div>
-    <div><h3>Policy that reaches the ground</h3><p class="mute">My work has ranged from adult literacy programmes in rural Hardoi to national planning guidelines. Across all of it, I keep coming back to one question: why do good plans stall when responsibility is divided and money cannot reach the people making decisions?</p></div>
+    <div><h3>Policy that reaches the ground</h3><p class="mute">Good plans tend to stall for the same few reasons: ownership is split across agencies, evidence about what works is thin, or money cannot reach the people making decisions. I am interested in programmes designed around all three.</p></div>
   </div>
 </div></section>
 
