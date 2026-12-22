@@ -288,8 +288,9 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
       <div class="sy-lg" data-lg="cs"></div>
     </div></div>
     <div class="sy-step" data-step="6"><div class="sy-card">
-      <p class="sy-k">Who lives with the risk</p>
-      <p>A high slum share does not always mean high climate risk. Raipur and Dehradun have large slum populations but low physical risk, while Guwahati and Patna face high risk with relatively few people living in slums.</p>
+      <p class="sy-k">People at risk</p>
+      <p>When a flood or heatwave hits, people living in slums are usually the most exposed. I used the share of a city's population living in slums as a rough measure of how many people are at risk. It ranges from under 1% in Puducherry and Thiruvananthapuram to around 40% in Raipur and Mumbai.</p>
+      <p>The capitals that need a closer look are those where many people are at risk and the city itself faces high physical risk. Kolkata, Aizawl and Bhubaneswar stand out, with between a fifth and a third of residents living in slums.</p>
       <div class="sy-lg" data-lg="sl"></div>
     </div></div>
     <div class="sy-step sy-last" data-step="7"><div class="sy-card sy-explore">
@@ -393,7 +394,7 @@ const MODES={
   bins:[['4 stars','#1f5a2e',v=>v===4],['3 stars','#4f8f4a',v=>v===3],['2 stars','#9cc38a',v=>v===2],['1 star','#d7e5c9',v=>v===1]],
   v:c=>c.cs,txt:c=>c.cs+(c.cs===1?' star':' stars')},
  sl:{t:'Slum share',s:'Share of population in slums, Census 2011',
-  cap:'Slum share ranges from under 1% in Puducherry and Thiruvananthapuram to 42% in Mumbai. A high slum share does not always mean high climate risk. Raipur and Dehradun have large slum populations but low physical risk, while Guwahati and Patna face high risk with relatively few people living in slums.',
+  cap:'Slum share is used here as a rough measure of how many people are most exposed when a flood or heatwave hits. It ranges from under 1% in Puducherry and Thiruvananthapuram to around 40% in Raipur and Mumbai. Where a large population at risk meets high physical risk, as in Kolkata, Aizawl and Bhubaneswar, the case for a closer look is strongest.',
   bins:[['Over 30%','#8e2a1f',v=>v>30],['15% to 30%','#c8614a',v=>v>15&&v<=30],['5% to 15%','#e3a48f',v=>v>5&&v<=15],['Under 5%','#f0d9cf',v=>v!=null&&v<=5],['No data',GREY,v=>v==null]],
   v:c=>c.sl,txt:c=>c.sl==null?'No data':c.sl.toFixed(1)+'%'},
  z:{t:'Climate zone',s:'Climate zone, as classified by NIUA',
@@ -437,7 +438,7 @@ const STEPS={
  4:{mode:'rk',rings:true,focus:RISKY,show:['Patna','Guwahati','Kolkata','Bhubaneswar']},
  '4b':{mode:'rk',rings:true,focus:RISKY,zoom:['Patna','Ranchi','Kolkata','Lucknow','Bhubaneswar'],show:['Patna','Ranchi','Kolkata','Bhubaneswar','Lucknow']},
  5:{mode:'cs',show:['Chandigarh']},
- 6:{mode:'sl',show:['Raipur','Dehradun','Guwahati','Patna','Mumbai']},
+ 6:{mode:'sl',show:['Kolkata','Aizawl','Bhubaneswar','Mumbai','Raipur'],hi:['Kolkata','Aizawl','Bhubaneswar']},
  7:{live:true}
 };
 
@@ -457,7 +458,7 @@ function zoomTo(names){const to=names?box(names):FULL,from=VB.slice();cancelAnim
  const f=t=>{let k=Math.min(1,(t-t0)/dur);k=k<.5?2*k*k:1-(-2*k+2)**2/2;VB=from.map((v,i)=>v+(to[i]-v)*k);applyVB();if(k<1)zr=requestAnimationFrame(f)};zr=requestAnimationFrame(f)}
 let mode='rt',sel=null,cur=-1;
 const paint=m=>dots.forEach(d=>d.setAttribute('fill',col(m,byN[d.dataset.n])));
-function go(i){if(i===cur)return;cur=i;const s=STEPS[i];zoomTo(s.zoom);root.classList.toggle('zoomed',!!s.zoom);
+function go(i){if(i===cur)return;cur=i;const s=STEPS[i];zoomTo(s.zoom);root.classList.toggle('zoomed',!!s.zoom);dots.forEach(d=>d.classList.toggle('on',!!(s.hi&&s.hi.includes(d.dataset.n))));
  shown=s.dots!==false;dots.forEach(d=>{const c=byN[d.dataset.n];d.setAttribute('r',shown?R(c)/Z**.6:0);
   d.classList.toggle('dim',!!(s.focus&&!s.focus.includes(c.n)))});
  if(s.grey)dots.forEach(d=>d.setAttribute('fill','#8d877e'));
