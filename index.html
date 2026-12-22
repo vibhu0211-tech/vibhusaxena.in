@@ -90,7 +90,7 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
 
 .story{position:relative;--hh:69px}
 .sy-stage{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));overflow:hidden;z-index:0}
-.sy-map{position:absolute;top:3%;right:4vw;height:94%;width:auto;max-width:62vw;transform-origin:60% 50%;transition:transform .2s linear}
+.sy-map{overflow:visible;position:absolute;top:3%;right:4vw;height:94%;width:auto;max-width:62vw;transform-origin:60% 50%;transition:transform .2s linear}
 .sy-map .st{fill:#f6f2ec;stroke:#d3cbbf;stroke-width:.7;vector-effect:non-scaling-stroke;transition:opacity .4s}
 .sy-map .in{fill:none;stroke:url(#syg);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .sy-map .dot{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;transition:fill .6s,opacity .5s,r .6s;cursor:pointer}
@@ -99,7 +99,7 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
 .sy-map .ring{fill:none;stroke:var(--ink);stroke-width:1.8;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .5s;pointer-events:none}
 .sy-map.bonds .ring{opacity:1}
 .sy-map.bondsdim .ring{opacity:.35}
-.sy-map .lbl{font:600 22px var(--bf);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:6px;pointer-events:none;opacity:0;transition:opacity .4s}
+.sy-map .lbl{font:600 var(--fs,22px) var(--bf);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:calc(var(--fs,22px)*.27);pointer-events:none;opacity:0;transition:opacity .4s}
 .sy-map .lbl.show{opacity:1}
 .sy-map:not(.live) .dot{pointer-events:none}
 .sy-steps{position:relative;z-index:1;margin-top:calc(-100vh + var(--hh));pointer-events:none}
@@ -244,8 +244,12 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
     <div class="sy-step" data-step="2"><div class="sy-card">
       <p class="sy-k">Credit ratings</p>
       <p>In 2021, the central government published credit ratings for 470 cities. Among the capitals, they run from AAA in Delhi and Kolkata to a default in Shillong.</p>
-      <p>Every north-eastern capital except Guwahati is either unrated or below investment grade.</p>
       <div class="sy-lg" data-lg="rt"></div>
+    </div></div>
+    <div class="sy-step" data-step="2b"><div class="sy-card">
+      <p class="sy-k">The north-east</p>
+      <p>Look closer at the north-east. Every capital here except Guwahati is either unrated or below investment grade, and Shillong's rating is a default.</p>
+      <p>For these cities, borrowing from the market is out of reach for now, whatever their climate needs.</p>
     </div></div>
     <div class="sy-step" data-step="3"><div class="sy-card">
       <p class="sy-k">Municipal bonds</p>
@@ -254,8 +258,12 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
     <div class="sy-step" data-step="4"><div class="sy-card">
       <p class="sy-k">Climate risk</p>
       <p>Ten capitals face high physical climate risk, from floods in Guwahati and Patna to cyclones on the east coast.</p>
-      <p>Until November 2026, none of them had issued a bond. That month Patna raised ₹200 crore, the first high-risk capital to do so.</p>
       <div class="sy-lg" data-lg="rk"></div>
+    </div></div>
+    <div class="sy-step" data-step="4b"><div class="sy-card">
+      <p class="sy-k">Patna</p>
+      <p>Until November 2026, none of these ten had issued a municipal bond. That month Patna raised ₹200 crore, the first high-risk capital to do so.</p>
+      <p>It will be worth watching whether Ranchi, Kolkata or Bhubaneswar follow.</p>
     </div></div>
     <div class="sy-step" data-step="5"><div class="sy-card">
       <p class="sy-k">Climate readiness</p>
@@ -407,16 +415,33 @@ const STEPS={
  0:{dots:false},
  1:{grey:true,show:['Mumbai','Kavaratti','Delhi','Kolkata']},
  2:{mode:'rt',show:['Delhi','Kolkata','Shillong','Guwahati']},
+ '2b':{mode:'rt',zoom:['Guwahati','Shillong','Agartala','Aizawl','Kohima','Imphal','Itanagar','Gangtok'],show:['Guwahati','Shillong','Agartala','Aizawl','Kohima','Imphal','Itanagar','Gangtok']},
  3:{mode:'rt',rings:true,focus:BONDS,show:BONDS},
  4:{mode:'rk',rings:true,focus:RISKY,show:['Patna','Guwahati','Kolkata','Bhubaneswar']},
+ '4b':{mode:'rk',rings:true,focus:RISKY,zoom:['Patna','Ranchi','Kolkata','Lucknow','Bhubaneswar'],show:['Patna','Ranchi','Kolkata','Bhubaneswar','Lucknow']},
  5:{mode:'cs',show:['Chandigarh']},
  6:{mode:'sl',show:['Raipur','Dehradun','Guwahati','Patna','Mumbai']},
  7:{live:true}
 };
+
+// regional zoom: animate the viewBox; keep dots and labels a readable size
+const FULL=[-20,-20,M.W+40,M.H+40];let VB=FULL.slice(),Z=1,shown=false,zr=0;
+const rings=[...svg.querySelectorAll('.ring')],ringC=order.filter(c=>c.b);
+function box(names){const cs=names.map(n=>byN[n]);let x0=Math.min(...cs.map(c=>c.x)),x1=Math.max(...cs.map(c=>c.x)),y0=Math.min(...cs.map(c=>c.y)),y1=Math.max(...cs.map(c=>c.y));
+ const pad=90;x0-=pad;x1+=pad*1.6;y0-=pad;y1+=pad;let w=x1-x0,h=y1-y0;const a=FULL[2]/FULL[3];
+ if(w/h<a){const nw=h*a;x0-=(nw-w)/2;w=nw}else{const nh=w/a;y0-=(nh-h)/2;h=nh}return [x0,y0,w,h]}
+function applyVB(){svg.setAttribute('viewBox',VB.join(' '));Z=FULL[2]/VB[2];
+ if(shown)dots.forEach(d=>d.setAttribute('r',R(byN[d.dataset.n])/Z**.6));
+ rings.forEach((r,i)=>r.setAttribute('r',(R(ringC[i])+6)/Z**.6));
+ svg.style.setProperty('--fs',(22/Z**.75)+'px');
+ lbls.forEach(t=>{const c=byN[t.dataset.n],o=R(c)/Z**.6+5/Z**.6;t.setAttribute('x',t.hasAttribute('text-anchor')?c.x-o:c.x+o);t.setAttribute('y',c.y+7/Z**.75)})}
+function zoomTo(names){const to=names?box(names):FULL,from=VB.slice();cancelAnimationFrame(zr);
+ if(RM){VB=to;applyVB();return}const t0=performance.now(),dur=1100;
+ const f=t=>{let k=Math.min(1,(t-t0)/dur);k=k<.5?2*k*k:1-(-2*k+2)**2/2;VB=from.map((v,i)=>v+(to[i]-v)*k);applyVB();if(k<1)zr=requestAnimationFrame(f)};zr=requestAnimationFrame(f)}
 let mode='rt',sel=null,cur=-1;
 const paint=m=>dots.forEach(d=>d.setAttribute('fill',col(m,byN[d.dataset.n])));
-function go(i){if(i===cur)return;cur=i;const s=STEPS[i];
- dots.forEach(d=>{const c=byN[d.dataset.n];d.setAttribute('r',s.dots===false?0:R(c));
+function go(i){if(i===cur)return;cur=i;const s=STEPS[i];zoomTo(s.zoom);
+ shown=s.dots!==false;dots.forEach(d=>{const c=byN[d.dataset.n];d.setAttribute('r',shown?R(c)/Z**.6:0);
   d.classList.toggle('dim',!!(s.focus&&!s.focus.includes(c.n)))});
  if(s.grey)dots.forEach(d=>d.setAttribute('fill','#8d877e'));
  if(s.mode){paint(s.mode)}
@@ -428,7 +453,7 @@ function go(i){if(i===cur)return;cur=i;const s=STEPS[i];
 }
 // active step
 const steps=[...root.querySelectorAll('.sy-step')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.toggle('active',s===e.target));go(+e.target.dataset.step)}}),{rootMargin:'-45% 0px -45% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.toggle('active',s===e.target));go(e.target.dataset.step)}}),{rootMargin:'-45% 0px -45% 0px'});
 steps.forEach(s=>io.observe(s));
 // unfold: draw outline and grow map with scroll through the first step
 const mapEl=svg;
