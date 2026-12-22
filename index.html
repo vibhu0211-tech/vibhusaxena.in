@@ -105,6 +105,8 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
 .sy-map .lbl{font:600 var(--fs,22px) var(--bf);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:calc(var(--fs,22px)*.27);pointer-events:none;opacity:0;transition:opacity .4s}
 .sy-map .lbl.show{opacity:1}
 .sy-map:not(.live) .dot{pointer-events:none}
+.sy-stage{transition:-webkit-mask-position .8s,mask-position .8s}
+@media(min-width:861px){.story.zoomed .sy-stage{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--cl,5vw) + 480px),#000 calc(var(--cl,5vw) + 600px));mask-image:linear-gradient(90deg,transparent calc(var(--cl,5vw) + 480px),#000 calc(var(--cl,5vw) + 600px))}}
 .sy-steps{position:relative;z-index:1;margin-top:calc(-100vh + var(--hh));pointer-events:none}
 .sy-step{min-height:95vh;display:flex;align-items:center;padding:0 max(5vw,16px) 0 var(--cl,max(5vw,16px))}
 .sy-step:first-child{min-height:120vh}
@@ -455,7 +457,7 @@ function zoomTo(names){const to=names?box(names):FULL,from=VB.slice();cancelAnim
  const f=t=>{let k=Math.min(1,(t-t0)/dur);k=k<.5?2*k*k:1-(-2*k+2)**2/2;VB=from.map((v,i)=>v+(to[i]-v)*k);applyVB();if(k<1)zr=requestAnimationFrame(f)};zr=requestAnimationFrame(f)}
 let mode='rt',sel=null,cur=-1;
 const paint=m=>dots.forEach(d=>d.setAttribute('fill',col(m,byN[d.dataset.n])));
-function go(i){if(i===cur)return;cur=i;const s=STEPS[i];zoomTo(s.zoom);
+function go(i){if(i===cur)return;cur=i;const s=STEPS[i];zoomTo(s.zoom);root.classList.toggle('zoomed',!!s.zoom);
  shown=s.dots!==false;dots.forEach(d=>{const c=byN[d.dataset.n];d.setAttribute('r',shown?R(c)/Z**.6:0);
   d.classList.toggle('dim',!!(s.focus&&!s.focus.includes(c.n)))});
  if(s.grey)dots.forEach(d=>d.setAttribute('fill','#8d877e'));
@@ -474,7 +476,7 @@ steps.forEach(s=>io.observe(s));
 const mapEl=svg;
 const placeCards=()=>{if(innerWidth<=860){root.style.removeProperty('--cl');return}
  const w=parseFloat(getComputedStyle(svg).width),mapL=innerWidth*.96-w,cw=460;
- root.style.setProperty('--cl',Math.max(innerWidth*.05,mapL-cw+40)+'px')};
+ root.style.setProperty('--cl',Math.max(innerWidth*.05,mapL-cw-40)+'px')};
 addEventListener('resize',placeCards);placeCards();
 const hd=document.querySelector('header');const setH=()=>root.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');setH();addEventListener('resize',setH);
 function onScroll(){const r=steps[0].getBoundingClientRect(),vh=innerHeight;
