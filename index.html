@@ -289,15 +289,15 @@ h1.hl{font-size:clamp(36px,5.2vw,58px);line-height:1.08;max-width:16ch}
     </div></div>
     <div class="sy-step" data-step="6"><div class="sy-card">
       <p class="sy-k">People at risk</p>
-      <p>When a flood or heatwave hits, people living in slums are usually the most exposed. I used the share of a city's population living in slums as a rough measure of how many people are at risk. It ranges from under 1% in Puducherry and Thiruvananthapuram to around 40% in Raipur and Mumbai.</p>
-      <p>The capitals that need a closer look are those where many people are at risk and the city itself faces high physical risk. Kolkata, Aizawl and Bhubaneswar stand out, with between a fifth and a third of residents living in slums.</p>
+      <p>When a flood or heatwave hits, people living in informal settlements are usually the most exposed. I used the share of a city's population living in these settlements, which the Census records as slums, as a rough measure of how many people are at risk. It ranges from under 1% in Puducherry and Thiruvananthapuram to around 40% in Raipur and Mumbai.</p>
+      <p>The capitals that need a closer look are those where many people are at risk and the city itself faces high physical risk. Kolkata, Aizawl and Bhubaneswar stand out, with between a fifth and a third of residents living in informal settlements.</p>
       <div class="sy-lg" data-lg="sl"></div>
     </div></div>
     <div class="sy-step sy-last" data-step="7"><div class="sy-card sy-explore">
       <p class="sy-k">Your turn</p>
       <h3>Explore the capitals</h3>
       <div class="sy-seg" role="group" aria-label="Colour capitals by">
-        <button type="button" data-m="rt" aria-pressed="true">Credit rating</button><button type="button" data-m="rk" aria-pressed="false">Climate risk</button><button type="button" data-m="cs" aria-pressed="false">ClimateSmart rating</button><button type="button" data-m="sl" aria-pressed="false">Slum share</button><button type="button" data-m="z" aria-pressed="false">Climate zone</button>
+        <button type="button" data-m="rt" aria-pressed="true">Credit rating</button><button type="button" data-m="rk" aria-pressed="false">Climate risk</button><button type="button" data-m="cs" aria-pressed="false">ClimateSmart rating</button><button type="button" data-m="sl" aria-pressed="false">Informal settlements</button><button type="button" data-m="z" aria-pressed="false">Climate zone</button>
       </div>
       <div class="sy-lg" id="sy-lgx"></div>
       <label class="sy-find">Find a capital <select id="sy-sel"><option value="">Choose</option></select></label>
@@ -393,8 +393,8 @@ const MODES={
   cap:'Nearly every capital has two or three stars, and only Chandigarh has four. Because the ratings are so close together, they reveal little about which cities can actually raise finance.',
   bins:[['4 stars','#1f5a2e',v=>v===4],['3 stars','#4f8f4a',v=>v===3],['2 stars','#9cc38a',v=>v===2],['1 star','#d7e5c9',v=>v===1]],
   v:c=>c.cs,txt:c=>c.cs+(c.cs===1?' star':' stars')},
- sl:{t:'Slum share',s:'Share of population in slums, Census 2011',
-  cap:'Slum share is used here as a rough measure of how many people are most exposed when a flood or heatwave hits. It ranges from under 1% in Puducherry and Thiruvananthapuram to around 40% in Raipur and Mumbai. Where a large population at risk meets high physical risk, as in Kolkata, Aizawl and Bhubaneswar, the case for a closer look is strongest.',
+ sl:{t:'Informal settlements',s:'Share of population living in informal settlements (recorded as slums), Census 2011',
+  cap:'The share of people living in informal settlements is used here as a rough measure of how many people are most exposed when a flood or heatwave hits. It ranges from under 1% in Puducherry and Thiruvananthapuram to around 40% in Raipur and Mumbai. Where a large population at risk meets high physical risk, as in Kolkata, Aizawl and Bhubaneswar, the case for a closer look is strongest.',
   bins:[['Over 30%','#8e2a1f',v=>v>30],['15% to 30%','#c8614a',v=>v>15&&v<=30],['5% to 15%','#e3a48f',v=>v>5&&v<=15],['Under 5%','#f0d9cf',v=>v!=null&&v<=5],['No data',GREY,v=>v==null]],
   v:c=>c.sl,txt:c=>c.sl==null?'No data':c.sl.toFixed(1)+'%'},
  z:{t:'Climate zone',s:'Climate zone, as classified by NIUA',
@@ -493,7 +493,7 @@ function card(c){const smart=c.cl?`${Math.round(c.us/c.cl*100)}% of ₹${c.cl.to
  $('sy-prof').innerHTML=`<h4>${c.n}</h4><span class="small">${c.st}</span><dl>
  <dt>Population, 2026</dt><dd>${popTxt(c.pop)}</dd><dt>Credit rating, 2021</dt><dd>${c.rt}</dd>
  <dt>Physical risk</dt><dd>${MODES.rk.txt(c)}</dd><dt>ClimateSmart rating</dt><dd>${MODES.cs.txt(c)}</dd>
- <dt>Climate zone</dt><dd>${MODES.z.txt(c)}</dd><dt>Slum share, 2011</dt><dd>${MODES.sl.txt(c)}</dd>
+ <dt>Climate zone</dt><dd>${MODES.z.txt(c)}</dd><dt>Informal settlements, 2011</dt><dd>${MODES.sl.txt(c)}</dd>
  <dt>Smart Cities funds used</dt><dd>${smart}</dd>
  <dt>Municipal bonds</dt><dd>${c.b?'₹'+c.b.toLocaleString('en-IN')+' crore'+(BN[c.n]?'<br><span class="small">'+BN[c.n]+'</span>':''):'None issued'}</dd></dl>
  ${LEDGER[c.n]?`<p style="margin:10px 0 0"><a href="${LEDGER[c.n]}">${c.n==='Mumbai'?'Open the Mumbai city page':'See '+c.n+' in The City Ledger'}</a></p>`:''}`}
@@ -508,7 +508,7 @@ svg.addEventListener('pointerover',e=>{const d=e.target.closest('.dot');if(!d||!
 svg.addEventListener('pointerout',e=>{if(e.target.closest('.dot'))tip.hidden=true});
 $('sy-sel').innerHTML+=[...D].sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option>${c.n}</option>`).join('');
 $('sy-sel').addEventListener('change',e=>{if(e.target.value)pick(e.target.value)});
-const H=['Capital','State or UT','Population, 2026','Credit rating','Physical risk','CSCAF stars','Climate zone','Slum share','Bonds, ₹ cr'];
+const H=['Capital','State or UT','Population, 2026','Credit rating','Physical risk','CSCAF stars','Climate zone','Informal settlements (slum share)','Bonds, ₹ cr'];
 const row=c=>[c.n,c.st,c.pop||'',c.rt,c.rk,c.cs,MODES.z.txt(c),c.sl??'',c.b||0];
 $('sy-table').innerHTML='<thead><tr>'+H.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+[...D].sort((a,b)=>a.n.localeCompare(b.n)).map(c=>{const r=row(c);r[2]=popTxt(c.pop);r[7]=MODES.sl.txt(c);r[8]=c.b?c.b.toLocaleString('en-IN'):'–';return '<tr>'+r.map((v,i)=>`<td data-l="${H[i]}">${v}</td>`).join('')+'</tr>'}).join('')+'</tbody>';
 $('sy-copy').addEventListener('click',async e=>{const t=[H.join('\t'),...D.map(c=>row(c).join('\t'))].join('\n');
