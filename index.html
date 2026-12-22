@@ -476,7 +476,7 @@ steps.forEach(s=>io.observe(s));
 const mapEl=svg;
 const placeCards=()=>{if(innerWidth<=860){root.style.removeProperty('--cl');return}
  const w=parseFloat(getComputedStyle(svg).width),mapL=innerWidth*.96-w,cw=460;
- root.style.setProperty('--cl',Math.max(innerWidth*.05,mapL-cw-40)+'px')};
+ root.style.setProperty('--cl',Math.max(mapL-cw-120,(innerWidth*.05+mapL-cw-40)/2)+'px')};
 addEventListener('resize',placeCards);placeCards();
 const hd=document.querySelector('header');const setH=()=>root.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');setH();addEventListener('resize',setH);
 function onScroll(){const r=steps[0].getBoundingClientRect(),vh=innerHeight;
