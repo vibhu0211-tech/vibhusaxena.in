@@ -132,12 +132,13 @@ a.card:hover{border-color:var(--cc)}
 .uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:18px}
 .uses div{padding:16px 18px 16px 0;border-bottom:1px solid var(--rule)}
 .uses h3{margin-bottom:4px}
-.road{list-style:none;padding:0;margin:18px 0 0;border-left:3px solid transparent;border-image:repeating-linear-gradient(180deg,#c8413a 0,#e08a2c 50px,#d9b23a 100px,#5f9a5a 150px,#2f7f9a 200px,#5a5aa8 250px,#c8413a 300px) 1}
-.road li{position:relative;padding:0 0 22px 26px}
-.road li::before{content:"";position:absolute;left:-9px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
-.road li.done::before{background:var(--ink)}
-.road .when{font-size:14px;color:var(--mute);font-weight:600;letter-spacing:.03em}
-.road h3{margin:2px 0 4px}
+.when{font-size:14px;color:var(--mute);font-weight:600;letter-spacing:.03em;margin:0 0 4px;text-transform:uppercase}
+.have{border:1px solid var(--rule);border-top:3px solid var(--ink);padding:16px 18px;margin-top:18px}
+.have h3,.ideas h3{margin:0 0 4px}.have p.small:last-child{margin:0}
+.ideas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ideas li{border:1.5px dashed #c9c1b5;border-radius:4px;padding:14px 16px}
+.ideas li p{margin:0}
+@media(max-width:600px){.ideas{grid-template-columns:1fr}}
 @media(max-width:860px){.picto{grid-template-columns:repeat(2,minmax(0,1fr))}.picto li:nth-child(3){padding-left:0;border-left:0}.picto li:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:520px){.picto{grid-template-columns:minmax(0,1fr)}.picto li,.picto li+li{padding-left:0;border-left:0}.picto li+li{border-top:1px solid var(--rule)}}
 .logo{display:flex;align-items:center}.logo svg{width:46px;height:46px;display:block}
@@ -297,12 +298,21 @@ a.card:hover{border-color:var(--cc)}
     <p>The method will keep improving. If you work with city budgets and read a line differently, or know of a better source, I would like to hear from you.</p>
     <div class="cta"><p style="margin:0">Have a correction, a source or a city to suggest?</p><a href="/contact/">Get in touch</a></div>
   </div>
-  <ol class="road">
-    <li class="done"><span class="when">2026</span><h3>Five cities, five years</h3><p class="small">Budgets for Mumbai, Kolkata, Chennai, Jaipur and Aizawl, read from FY2021-22 to FY2025-26.</p></li>
-    <li class="done"><span class="when">NOW</span><h3>City pages</h3><p class="small">A page for each city with its numbers, proxies and assumptions, starting with Mumbai.</p></li>
-    <li><span class="when">NEXT</span><h3>Yearly updates</h3><p class="small">Adding each new budget, and replacing estimates with actual spending once published.</p></li>
-    <li><span class="when">LATER</span><h3>More cities and open data</h3><p class="small">Adding state capitals and other large cities, with every table available to download.</p></li>
-  </ol>
+  <div>
+    <div class="have">
+      <p class="when">Available now</p>
+      <h3>Five cities, five years</h3>
+      <p class="small">Budgets for Mumbai, Kolkata, Chennai, Jaipur and Aizawl, read from FY2021-22 to FY2025-26, with a detailed page for Mumbai.</p>
+    </div>
+    <p class="when" style="margin-top:26px">Ideas I am exploring</p>
+    <p class="small" style="margin:0 0 12px">These are in no particular order, and some may change shape along the way.</p>
+    <ul class="ideas">
+      <li><h3>Pages for every city</h3><p class="small">Each city's numbers, proxies and assumptions, set out the way Mumbai's are.</p></li>
+      <li><h3>Yearly updates</h3><p class="small">Adding each new budget, and comparing it with what was actually spent once those figures are published.</p></li>
+      <li><h3>More cities</h3><p class="small">Starting with the rest of India's state and union territory capitals, then other large cities.</p></li>
+      <li><h3>Open data</h3><p class="small">Every table available to download, so others can check and reuse it.</p></li>
+    </ul>
+  </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
